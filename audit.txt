@@ -1,0 +1,312 @@
+﻿
+===== PROJECT =====
+Path: C:\Users\HP\Desktop\zeuc-sda-demo
+Node: v26.7.0
+NPM: 11.19.0
+
+===== GIT =====
+* main 44cac68 [origin/main] Remove duplicate chatbot
+origin	git@github.com:tkjeff/zeuc-sda-demo.git (fetch)
+origin	git@github.com:tkjeff/zeuc-sda-demo.git (push)
+44cac68 Remove duplicate chatbot
+922c8d4 Adventist Assistant bot admin login polish
+86cb5bf Rename dashboard to Admin Login
+dc96a24 Professional nav animated active state
+13a155d Fix login register feedback
+301807e ZEUC CMS dashboard login events blog prayers
+1774e1d Curved arch image frames
+845e0f2 Fix hero text contrast dark blue
+382e625 Dark blue theme framed images
+d8d8745 Image motion ken burns
+
+===== PACKAGE =====
+{
+  "name": "zeuc-sda-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@tailwindcss/postcss": "^4.3.3",
+    "lucide-react": "^0.460.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  }
+}
+
+
+===== ROUTES =====
+\src\app\admin\page.tsx
+\src\app\api\admin\route.ts
+\src\app\api\auth\route.ts
+\src\app\api\chat\route.ts
+\src\app\api\prayer\route.ts
+\src\app\api\public\route.ts
+\src\app\beliefs\page.tsx
+\src\app\blog\page.tsx
+\src\app\churches\page.tsx
+\src\app\contact\page.tsx
+\src\app\departments\page.tsx
+\src\app\events\page.tsx
+\src\app\login\page.tsx
+\src\app\prayer\page.tsx
+\src\app\privacy\page.tsx
+\src\app\resources\page.tsx
+\src\app\page.tsx
+
+===== SOURCE FILES =====
+\src\app\admin\page.tsx  3.4KB  24 lines
+\src\app\api\admin\route.ts  1.6KB  11 lines
+\src\app\api\auth\route.ts  1.1KB  8 lines
+\src\app\api\chat\route.ts  1.5KB  7 lines
+\src\app\api\prayer\route.ts  1.4KB  16 lines
+\src\app\api\public\route.ts  0.4KB  3 lines
+\src\app\beliefs\page.tsx  0.6KB  1 lines
+\src\app\blog\page.tsx  0.9KB  6 lines
+\src\app\churches\page.tsx  0.5KB  1 lines
+\src\app\contact\page.tsx  0.5KB  1 lines
+\src\app\departments\page.tsx  0.5KB  1 lines
+\src\app\events\page.tsx  0.5KB  1 lines
+\src\app\login\page.tsx  1.4KB  10 lines
+\src\app\prayer\page.tsx  2.5KB  23 lines
+\src\app\privacy\page.tsx  0.5KB  1 lines
+\src\app\resources\page.tsx  0.5KB  1 lines
+\src\app\chatbot.tsx  2KB  12 lines
+\src\app\globals.css  2KB  20 lines
+\src\app\layout.tsx  2.3KB  17 lines
+\src\app\nav.tsx  1KB  10 lines
+\src\app\page.tsx  7.6KB  34 lines
+\src\app\robots.ts  0.2KB  4 lines
+\src\app\sitemap.ts  0.5KB  7 lines
+\src\lib\cms.ts  1.6KB  12 lines
+
+===== PUBLIC ASSETS =====
+bible-study.jpg  404KB
+choir.jpg  1318KB
+church.jpg  360KB
+file.svg  0KB
+globe.svg  1KB
+hero.jpg  144KB
+logo.webp  4KB
+next.svg  1KB
+praying.jpg  573KB
+preaching.jpg  202KB
+vercel.svg  0KB
+window.svg  0KB
+
+===== ENV LOCAL NAMES+LENGTH ONLY =====
+AWS_ACCESS_KEY_ID length=13
+AWS_ENDPOINT_URL_S3 length=13
+AWS_REGION length=13
+AWS_SECRET_ACCESS_KEY length=13
+DATABASE_URL length=13
+DATABASE_URL_UNPOOLED length=13
+GEMINI_API_KEY length=13
+NEON_AI_GATEWAY_BASE_URL length=13
+NEON_AI_GATEWAY_TOKEN length=13
+NEON_AUTH_BASE_URL length=13
+NEON_AUTH_JWKS_URL length=13
+NEON_DATA_API_URL length=13
+NEON_PROJECT_ID length=13
+NX_DAEMON length=7
+PGDATABASE length=13
+PGHOST length=13
+PGHOST_UNPOOLED length=13
+PGPASSWORD length=13
+PGUSER length=13
+POSTGRES_DATABASE length=13
+POSTGRES_HOST length=13
+POSTGRES_PASSWORD length=13
+POSTGRES_PRISMA_URL length=13
+POSTGRES_URL length=13
+POSTGRES_URL_NON_POOLING length=13
+POSTGRES_URL_NO_SSL length=13
+POSTGRES_USER length=13
+TURBO_CACHE length=11
+TURBO_DOWNLOAD_LOCAL_ENABLED length=6
+TURBO_REMOTE_ONLY length=6
+TURBO_RUN_SUMMARY length=6
+VERCEL length=3
+VERCEL_ENV length=12
+VERCEL_GIT_COMMIT_AUTHOR_LOGIN length=2
+VERCEL_GIT_COMMIT_AUTHOR_NAME length=2
+VERCEL_GIT_COMMIT_MESSAGE length=2
+VERCEL_GIT_COMMIT_REF length=2
+VERCEL_GIT_COMMIT_SHA length=2
+VERCEL_GIT_PREVIOUS_SHA length=2
+VERCEL_GIT_PROVIDER length=2
+VERCEL_GIT_PULL_REQUEST_ID length=2
+VERCEL_GIT_REPO_ID length=2
+VERCEL_GIT_REPO_OWNER length=2
+VERCEL_GIT_REPO_SLUG length=2
+VERCEL_OIDC_TOKEN length=1272
+VERCEL_TARGET_ENV length=12
+VERCEL_URL length=2
+VITE_NEON_AUTH_URL length=13
+
+===== HARDCODED / TODO / PLACEHOLDER =====
+page.tsx:7 const input=(k:string,p:string)=><input placeholder={p} className="mt-3 w-full rounded-xl p-3.5" onChange={e=>setF({...f,[k]:e.target.value})}/>;
+page.tsx:18 {input("title","Blog title")}{input("excerpt","Short summary")}<textarea placeholder="Full story" className="mt-3 w-full rounded-xl p-3.5" rows={5} onChange={e=>setF({...f,body:e.target.value})}/>{input("image","Blog picture URL")}
+page.tsx:8 {["name","email","password"].map(k=><input key={k} type={k==="password"?"password":"text"} placeholder={k} className="mt-5 w-full rounded-2xl bg-white p-4 text-lg text-black" onChange={e=>setF({...f,[k]:e.target.value})}/>)}
+page.tsx:6 const input="mt-2 block w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-950 placeholder:text-slate-500 outline-none ring-sky-200 focus:ring-4 border border-slate-300";
+page.tsx:15 <label className="font-bold">Full name *<input className={input} value={f.name} onChange={e=>set("name",e.target.value)} placeholder="Your name"/></label>
+page.tsx:16 <label className="font-bold">Phone<input className={input} value={f.phone} onChange={e=>set("phone",e.target.value)} placeholder="+263 ..."/></label>
+page.tsx:17 <label className="font-bold">Local church<input className={input} value={f.church} onChange={e=>set("church",e.target.value)} placeholder="e.g. Southerton SDA"/></label>
+page.tsx:19 <label className="mt-6 block font-bold">Prayer request *<textarea rows={6} className={input} value={f.request} onChange={e=>set("request",e.target.value)} placeholder="Write your request..."/></label>
+chatbot.tsx:10 <div className="flex gap-2 border-t p-3"><input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder="Ask about Sabbath, prayer, events..." className="min-w-0 flex-1 rounded-full border border-sky-200 px-4 py-3 text-black outline-none focus:border-[#0b6fae]"/><button onClick={send} className="rounded-full bg-[#0b4f7c] px-5 font-black text-white">Send</button></div></div>}
+
+===== API + DB + AI USAGE =====
+page.tsx:3 async function load(){const r=await fetch("/api/admin");if(r.status===401){location.href="/login";return}setD(await r.json())}
+page.tsx:5 async function save(body:any){await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});setM("Saved. Refresh website to see changes.");load()}
+route.ts:3 try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`You are Adventist Assistant for Zimbabwe East Union Conference Seventh-day Adventist Church. Answer warmly, briefly, from general Adventist knowledge. Always end with the most relevant page link from: ${links}. If unsure, say so and link Contact. Question: ${message}`}]}]})});
+route.ts:7 if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);
+route.ts:8 await sql`CREATE TABLE IF NOT EXISTS prayer_requests(id SERIAL PRIMARY KEY,name TEXT,phone TEXT,church TEXT,category TEXT,request TEXT,share BOOLEAN,created_at TIMESTAMPTZ DEFAULT now())`;
+route.ts:13 if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);
+route.ts:14 await sql`CREATE TABLE IF NOT EXISTS prayer_requests(id SERIAL PRIMARY KEY,name TEXT,phone TEXT,church TEXT,category TEXT,request TEXT,share BOOLEAN,created_at TIMESTAMPTZ DEFAULT now())`;
+page.tsx:4 try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...f,action})});
+page.tsx:8 const submit=async()=>{const r=await fetch("/api/prayer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)});
+chatbot.tsx:4 try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});const d=await r.json();
+cms.ts:3 export const sql=()=>neon(process.env.DATABASE_URL!);
+cms.ts:5 await s`CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY,name TEXT,email TEXT UNIQUE,password TEXT,role TEXT DEFAULT 'editor',created_at TIMESTAMPTZ DEFAULT now())`;
+cms.ts:6 await s`CREATE TABLE IF NOT EXISTS content(key TEXT PRIMARY KEY,value JSONB,updated_at TIMESTAMPTZ DEFAULT now())`;
+cms.ts:7 await s`CREATE TABLE IF NOT EXISTS events(id SERIAL PRIMARY KEY,title TEXT,date TEXT,location TEXT,description TEXT,image TEXT,created_at TIMESTAMPTZ DEFAULT now())`;
+cms.ts:8 await s`CREATE TABLE IF NOT EXISTS posts(id SERIAL PRIMARY KEY,title TEXT,slug TEXT UNIQUE,excerpt TEXT,body TEXT,image TEXT,published BOOLEAN DEFAULT true,created_at TIMESTAMPTZ DEFAULT now())`;
+cms.ts:9 await s`CREATE TABLE IF NOT EXISTS prayer_requests(id SERIAL PRIMARY KEY,name TEXT,phone TEXT,church TEXT,category TEXT,request TEXT,share BOOLEAN,created_at TIMESTAMPTZ DEFAULT now())`;}
+cms.ts:11 export const sign=(id:number,role:string)=>{const d=id+"."+role;return d+"."+crypto.createHmac("sha256",process.env.DATABASE_URL||"zeuc").update(d).digest("hex")};
+cms.ts:12 export function userFrom(req:Request){const c=req.headers.get("cookie")||"";const m=c.match(/zeuc_session=([^;]+)/);if(!m)return null;const p=decodeURIComponent(m[1]).split(".");if(p.length!==3)return null;const ok=crypto.createHmac("sha256",process.env.DATABASE_URL||"zeuc").update(p[0]+"."+p[1]).digest("hex");return ok===p[2]?{id:+p[0],role:p[1]}:null}
+
+===== NAV LINKS =====
+"use client";import {usePathname} from "next/navigation";
+const links=[["Home","/"],["About Us","/churches"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Contact","/contact"]];
+export default function Nav(){const path=usePathname();
+return <nav className="flex flex-wrap items-center gap-1 text-[15px] font-bold">
+{links.map(l=>{const active=l[1]==="/"?path==="/":path.startsWith(l[1]);
+return <a key={l[0]} href={l[1]} className={`relative rounded-full px-4 py-2.5 transition-all duration-300 ${active?"bg-[#0b4f7c] text-white shadow-md shadow-sky-900/20":"text-[#06263f] hover:bg-sky-50 hover:text-[#0b6fae]"}`}>{l[0]}
+<span className={`absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded bg-[#38bdf8] transition-transform duration-300 ${active?"scale-x-100":"scale-x-0"}`}/></a>})}
+<a href="/login" className="ml-1 rounded-full border border-sky-200 px-4 py-2.5 text-[#0b4f7c] transition hover:border-[#0b6fae] hover:bg-sky-50">Admin Login</a>
+
+</nav>}
+
+===== VERCEL LINK =====
+{"projectId":"HIDDEN","orgId":"HIDDEN","projectName":"zeuc-sda-demo"}
+
+===== VERCEL PROJECTS =====
+Vercel CLI 69.6.0
+Fetching projects in tkjeffs-projects
+> Projects found under tkjeffs-projects  [2s]
+Project Name	Latest Production URL	Updated	Node Version	Status
+zeuc-sda-demo	https://zeuc-sda-demo.vercel.app	2026-12-24T06:53:21.529Z	26.x	-
+samuel-holdings-ai	https://www.samuelholdings.co.zw	2026-12-23T15:41:13.931Z	26.x	-
+the-outlook-victoria-falls	https://the-outlook-victoria-falls.vercel.app	2026-12-22T12:21:50.260Z	26.x	-
+whitehouse-victoria-falls	https://whitehouse-victoria-falls.vercel.app	2026-12-22T08:51:29.191Z	26.x	-
+windsor-24-hour-clinic	https://windsor-24-hour-clinic.vercel.app	2026-12-22T00:10:16.232Z	26.x	-
+kundiona-surgery	https://kundiona-surgery.vercel.app	2026-12-21T04:59:56.764Z	26.x	-
+kundiona-surgery-j1tu	https://kundiona-surgery-j1tu.vercel.app	2026-12-21T04:59:10.835Z	26.x	-
+york-lodge-ai	https://york-lodge-ai.vercel.app	2026-12-20T14:53:13.278Z	26.x	-
+samuel-ai-hotel-receptionist	https://samuel-ai-hotel-receptionist.vercel.app	2026-12-20T09:48:32.725Z	26.x	-
+vbl-fuel-web	https://vbl-fuel-web.vercel.app	2026-11-16T20:35:46.814Z	26.x	-
+mbare-musika-web	https://mbare-musika-web.vercel.app	2026-10-15T14:42:14.825Z	24.x	-
+System.Management.Automation.RemoteException
+
+===== VERCEL ENV SCOPES =====
+Vercel CLI 69.6.0
+Retrieving projectÔÇª
+> Environment Variables found for tkjeffs-projects/zeuc-sda-demo [2s]
+
+ name                        value     type      environments                created    
+ NEON_AI_GATEWAY_TOKEN       Hidden    Secret    Preview                     1h ago     
+ NEON_AI_GATEWAY_TOKEN       Hidden    Secret    Production                  1h ago     
+ POSTGRES_PRISMA_URL         Hidden    Secret    Preview, Production         1h ago     
+ NEON_AUTH_BASE_URL          Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_URL_NO_SSL         Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_PASSWORD           Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_USER               Hidden    Secret    Preview, Production         1h ago     
+ AWS_SECRET_ACCESS_KEY       Hidden    Secret    Preview                     1h ago     
+ AWS_SECRET_ACCESS_KEY       Hidden    Secret    Production                  1h ago     
+ NEON_PROJECT_ID             Hidden    Secret    Preview, Production         1h ago     
+ PGUSER                      Hidden    Secret    Preview, Production         1h ago     
+ NEON_AUTH_JWKS_URL          Hidden    Secret    Preview, Production         1h ago     
+ PGHOST                      Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_HOST               Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_URL_NON_POOLING    Hidden    Secret    Preview, Production         1h ago     
+ NEON_DATA_API_URL           Hidden    Secret    Preview, Production         1h ago     
+ PGPASSWORD                  Hidden    Secret    Preview, Production         1h ago     
+ DATABASE_URL                Hidden    Secret    Preview, Production         1h ago     
+ AWS_ENDPOINT_URL_S3         Hidden    Secret    Preview                     1h ago     
+ AWS_ENDPOINT_URL_S3         Hidden    Secret    Production                  1h ago     
+ VITE_NEON_AUTH_URL          Hidden    Secret    Preview, Production         1h ago     
+ POSTGRES_URL                Hidden    Secret    Preview, Production         1h ago     
+ PGHOST_UNPOOLED             Hidden    Secret    Preview, Production         1h ago     
+ AWS_ACCESS_KEY_ID           Hidden    Secret    Preview                     1h ago     
+ AWS_ACCESS_KEY_ID           Hidden    Secret    Production                  1h ago     
+ POSTGRES_DATABASE           Hidden    Secret    Preview, Production         1h ago     
+ NEON_AI_GATEWAY_BASE_URL    Hidden    Secret    Preview                     1h ago     
+ NEON_AI_GATEWAY_BASE_URL    Hidden    Secret    Production                  1h ago     
+ AWS_REGION                  Hidden    Secret    Preview                     1h ago     
+ AWS_REGION                  Hidden    Secret    Production                  1h ago     
+ DATABASE_URL_UNPOOLED       Hidden    Secret    Preview, Production         1h ago     
+ PGDATABASE                  Hidden    Secret    Preview, Production         1h ago     
+ GEMINI_API_KEY              Hidden    Secret    Production, Preview         9h ago     
+
+
+===== VERCEL DEPLOYMENTS =====
+Vercel CLI 69.6.0
+Fetching deployments in tkjeffs-projects
+> Deployments for tkjeffs-projects/zeuc-sda-demo [749ms]
+System.Management.Automation.RemoteException
+  Age     Project                            Deployment                                                      Status      Environment     Duration     Username     
+  3m      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-6stb8dncw-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      15s          tkjeff       
+  4m      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-n49hwrmb6-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      17s          tkjeff       
+  10m     tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-2f2tdtskm-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      13s          tkjeff       
+  13m     tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-3e37diz4z-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      14s          tkjeff       
+  30m     tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-8awpss0lu-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      16s          tkjeff       
+  1h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-6988b5akx-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      1m           tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-o3ysxd7if-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      12s          tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-8j7448a7y-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      13s          tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-g1n78425i-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      12s          tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-khj8yxx5m-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      12s          tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-2y6r4yidr-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      13s          tkjeff       
+  4h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-p46z6axvd-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      13s          tkjeff       
+  7h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-jv89d1tth-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      14s          tkjeff       
+  8h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-mbsl63tgl-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      11s          tkjeff       
+  9h      tkjeffs-projects/zeuc-sda-demo     https://zeuc-sda-demo-7n5vconul-tkjeffs-projects.vercel.app     ÔùÅ Ready     Production      29s          tkjeff       
+System.Management.Automation.RemoteException
+https://zeuc-sda-demo-6stb8dncw-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-n49hwrmb6-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-2f2tdtskm-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-3e37diz4z-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-8awpss0lu-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-6988b5akx-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-o3ysxd7if-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-8j7448a7y-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-g1n78425i-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-khj8yxx5m-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-2y6r4yidr-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-p46z6axvd-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-jv89d1tth-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-mbsl63tgl-tkjeffs-projects.vercel.app
+https://zeuc-sda-demo-7n5vconul-tkjeffs-projects.vercel.app
+
+===== GIT IGNORED CHECK =====
+.gitignore:6:.env*	.env.local
+node_modules/
+.next/
+.env*.local
+.vercel
+.vercel
+.env*
