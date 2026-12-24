@@ -1,3 +1,4 @@
+import {init,sql} from "@/lib/cms";
 const KB:{k:string[];a:string}[]=[
 {k:["sabbath","saturday","seventh day","7th day","rest day"],a:"Seventh-day Adventists keep Saturday, the seventh day, as Sabbath because God rested on it at Creation (Genesis 2:2-3), wrote it in the Ten Commandments (Exodus 20:8-11), and Jesus and the apostles worshipped on it (Luke 4:16, Acts 17:2). Sabbath is not a burden or a way to earn salvation. It is a gift of rest, worship, family time and trust that God provides. We avoid ordinary work and buying and selling, and use the day for church, Bible study, nature, visiting the sick and helping others. Read more: /beliefs"},
 {k:["sunday","changed the day","who changed"],a:"Adventists respect sincere Sunday worshippers, but we find no Bible command changing Sabbath from Saturday to Sunday. The change developed gradually in church history centuries after the apostles, influenced by tradition and civil law. Because the fourth commandment says remember the seventh day, we follow the Bible pattern of Jesus. The issue is obedience and loyalty to God, not judging other Christians. Read more: /beliefs"},
@@ -72,7 +73,13 @@ const EXTRA:{k:string[];a:string}[]=[
 {k:["publishing","books","literature evangelist","colporteur","steps to christ"],a:"Adventist publishing shares books on Bible, health, family and hope, including Steps to Christ. Literature evangelists visit homes, pray with people and connect them to Bible studies. Ministries: /departments"},
 {k:["religious liberty","freedom","persecution"],a:"Adventists defend religious liberty for everyone, not only ourselves. Faith must be free, never forced by government or church. We advocate Sabbath accommodation, freedom of conscience and respect for all beliefs. Read more: /churches"},
 {k:["climate","environment","nature","animals"],a:"God gave humans stewardship of creation. Adventists care for nature, animals, clean water and environment as part of loving God and neighbours, and Sabbath reminds us earth belongs to Him. Read more: /beliefs"}];
-KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();const m=" "+(message||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
+KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();
+let botSettings:any={};try{await init();const rows:any=await sql()`SELECT value FROM content WHERE key='bot'`;botSettings=rows?.[0]?.value||{}}catch{}
+const low=(message||"").toLowerCase();
+if(botSettings.customQuestion&&botSettings.customAnswer&&low.includes(String(botSettings.customQuestion).toLowerCase()))return Response.json({reply:botSettings.customAnswer});
+if(/service time|what time|when.*church|when.*sabbath/.test(low)&&botSettings.serviceTimes)return Response.json({reply:"Our service times: "+botSettings.serviceTimes+" Plan your visit: /visit"});
+if(/address|where.*church|location|directions/.test(low)&&botSettings.address)return Response.json({reply:"Find us at "+botSettings.address+" Directions and map: /visit"});
+if(/whatsapp|phone|call|pastor.*contact|elder.*contact/.test(low)&&(botSettings.whatsapp||botSettings.pastorContact))return Response.json({reply:"Contact church: "+[botSettings.pastorContact,botSettings.whatsapp].filter(Boolean).join(" | ")+" Or message us: /contact"});const m=" "+(message||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
 const stem=(w:string)=>w.replace(/(ing|edly|edly|ies|ied|es|ed|s)$/,"");
 const lev=(a:string,b:string)=>{const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
 const words=m.trim().split(/\s+/).filter(w=>w.length>2);

@@ -43,7 +43,7 @@ return <main className="min-h-screen bg-[#f0fdf4] text-slate-800 lg:flex">
 {tab==="Homepage"&&<div className="mt-6 grid gap-6 xl:grid-cols-2">
 <div className="grid gap-4 rounded-3xl bg-white p-6 shadow-sm">
 {field("heroTitle","Hero Title")}{field("heroSubtitle","Hero Subtitle",true)}<MediaUpload label="Hero Background Video" video value={home.heroVideo||""} onChange={(v:string)=>setHome({...home,heroVideo:v})}/><MediaUpload label="Hero Picture" value={home.heroImage||""} onChange={(v:string)=>setHome({...home,heroImage:v})}/>
-{field("welcomeTitle","Welcome Title")}{field("welcomeText","Welcome Text",true)}
+{field("announcementTitle","Announcement Title")}{field("announcementText","Announcement Text",true)}{field("oneVoiceTitle","OneVoice / Mission Title")}{field("oneVoiceText","OneVoice / Mission Text",true)}<MediaUpload label="OneVoice Picture" value={home.oneVoiceImage||""} onChange={(v:string)=>setHome({...home,oneVoiceImage:v})}/>{field("welcomeTitle","Welcome Title")}{field("welcomeText","Welcome Text",true)}
 <MediaUpload label="Praying Picture" value={home.prayingImage||""} onChange={(v:string)=>setHome({...home,prayingImage:v})}/><MediaUpload label="Bible Study Picture" value={home.studyImage||""} onChange={(v:string)=>setHome({...home,studyImage:v})}/><MediaUpload label="Preaching Picture" value={home.preachingImage||""} onChange={(v:string)=>setHome({...home,preachingImage:v})}/><MediaUpload label="Choir Picture" value={home.choirImage||""} onChange={(v:string)=>setHome({...home,choirImage:v})}/>
 <div className="flex flex-wrap gap-2 pt-2">
 <button onClick={()=>save({type:"draft-content",key:"home",value:home},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
