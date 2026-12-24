@@ -1,6 +1,6 @@
 import {init,sql,userFrom} from "@/lib/cms";
 export async function GET(req:Request){const u=userFrom(req);if(!u)return Response.json({error:"Login required"},{status:401});await init();const s=sql();
-return Response.json({me:u,content:await s`SELECT * FROM content`,events:await s`SELECT * FROM events ORDER BY id DESC`,posts:await s`SELECT * FROM posts ORDER BY id DESC`,sermons:await s`SELECT * FROM sermons ORDER BY id DESC`,ministries:await s`SELECT * FROM ministries ORDER BY id DESC`,media:await s`SELECT * FROM media ORDER BY id DESC`,revisions:await s`SELECT id,key,created_by,created_at FROM revisions ORDER BY id DESC LIMIT 30`,activity:await s`SELECT * FROM activity ORDER BY id DESC LIMIT 30`,prayers:await s`SELECT * FROM prayer_requests ORDER BY id DESC LIMIT 100`,users:await s`SELECT id,name,email,role,created_at FROM users ORDER BY id`})}
+return Response.json({me:u,content:await s`SELECT * FROM content`,events:await s`SELECT * FROM events ORDER BY id DESC`,posts:await s`SELECT * FROM posts ORDER BY id DESC`,sermons:await s`SELECT * FROM sermons ORDER BY id DESC`,ministries:await s`SELECT * FROM ministries ORDER BY id DESC`,media:await s`SELECT * FROM media ORDER BY id DESC`,revisions:await s`SELECT id,key,created_by,created_at FROM revisions ORDER BY id DESC LIMIT 30`,activity:await s`SELECT * FROM activity ORDER BY id DESC LIMIT 30`,prayers:await s`SELECT * FROM prayer_requests ORDER BY id DESC LIMIT 100`,users:await s`SELECT id,name,email,role,created_at FROM users ORDER BY id`,messages:await s`SELECT * FROM messages ORDER BY id DESC LIMIT 100`})}
 export async function POST(req:Request){const u=userFrom(req);if(!u)return Response.json({error:"Login required"},{status:401});await init();const b=await req.json();const s=sql();
 const log=async(a:string,d="")=>{try{await s`INSERT INTO activity(user_id,action,detail) VALUES(${u.id},${a},${d})`}catch{}};
 if(b.type==="draft-content"){await s`INSERT INTO content(key,value) VALUES(${b.key+"_draft"},${JSON.stringify(b.value)}) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value,updated_at=now()`;await log("Save draft",b.key)}
@@ -27,5 +27,7 @@ if(b.type==="prayer-status")await s`UPDATE prayer_requests SET status=${b.status
 if(b.type==="delete-prayer")await s`DELETE FROM prayer_requests WHERE id=${b.id}`;
 if(b.type==="role"&&u.role==="admin"){await s`UPDATE users SET role=${b.role} WHERE id=${b.id}`;await log("Change role",String(b.id))}
 if(b.type==="delete-user"&&u.role==="admin"&&b.id!==u.id)await s`DELETE FROM users WHERE id=${b.id}`;
+if(b.type==="message-status")await s`UPDATE messages SET status=${b.status} WHERE id=${b.id}`;
+if(b.type==="delete-message")await s`DELETE FROM messages WHERE id=${b.id}`;
 if(b.type==="logout")return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Set-Cookie":"southerton_session=; Path=/; HttpOnly; Max-Age=0"}});
 return Response.json({ok:true})}

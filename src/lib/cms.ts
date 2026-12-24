@@ -19,6 +19,7 @@ await s`CREATE TABLE IF NOT EXISTS sermons(id SERIAL PRIMARY KEY,title TEXT,prea
 await s`CREATE TABLE IF NOT EXISTS ministries(id SERIAL PRIMARY KEY,name TEXT,leader TEXT,description TEXT,image TEXT,meeting TEXT,status TEXT DEFAULT 'draft',created_at TIMESTAMPTZ DEFAULT now())`;
 await s`CREATE TABLE IF NOT EXISTS media(id SERIAL PRIMARY KEY,name TEXT,url TEXT,created_at TIMESTAMPTZ DEFAULT now())`;
 await s`CREATE TABLE IF NOT EXISTS revisions(id SERIAL PRIMARY KEY,key TEXT,value JSONB,created_by INT,created_at TIMESTAMPTZ DEFAULT now())`;
+await s`CREATE TABLE IF NOT EXISTS messages(id SERIAL PRIMARY KEY,type TEXT,name TEXT,phone TEXT,email TEXT,subject TEXT,message TEXT,status TEXT DEFAULT 'new',created_at TIMESTAMPTZ DEFAULT now())`;
 await s`CREATE TABLE IF NOT EXISTS activity(id SERIAL PRIMARY KEY,user_id INT,action TEXT,detail TEXT,created_at TIMESTAMPTZ DEFAULT now())`;}
 export const hash=(p:string)=>crypto.createHash("sha256").update(p+"southerton-salt").digest("hex");
 export const sign=(id:number,role:string)=>{const d=id+"."+role;return d+"."+crypto.createHmac("sha256",process.env.DATABASE_URL||"southerton").update(d).digest("hex")};

@@ -1,4 +1,4 @@
-import Hero from "./hero";import Countdown from "./countdown";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";export default async function Home(){let cmsHome:any={};try{await init();const rows=await sql()`SELECT value FROM content WHERE key='home'`;cmsHome=rows[0]?.value||{}}catch{}return <main className="bg-white text-[#052e16]">
+import Hero from "./hero";import Countdown from "./countdown";import ContactForm from "./contact-form";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";export default async function Home(){let cmsHome:any={};try{await init();const rows=await sql()`SELECT value FROM content WHERE key='home'`;cmsHome=rows[0]?.value||{}}catch{}return <main className="bg-white text-[#052e16]">
 <Hero/><Countdown/>
 <section className="mx-auto grid max-w-[1500px] gap-10 px-6 py-16 lg:grid-cols-[1.2fr_.8fr_1fr]">
 <div><p className="font-extrabold tracking-widest text-[#16a34a]">WELCOME HOME</p><h2 className="mt-3 text-5xl font-normal leading-tight text-[#064e2b]">{cmsHome.welcomeTitle||<>A Church Family<br/>for Everyone</>}</h2>
@@ -36,4 +36,4 @@ import Hero from "./hero";import Countdown from "./countdown";import {init,sql} 
 <img src="/event-pathfinder.jpg" alt="Zimbabwe Pathfinders in mission" className="h-72 w-full rounded-t-[6rem] rounded-b-3xl object-cover motion-img"/>
 </div>
 <div className="mt-8 flex flex-wrap gap-4"><a href="/events" className="rounded-full bg-white px-8 py-4 font-black text-[#15803d]">OneVoice27 and Events</a><a href="/blog" className="rounded-full border-2 border-white px-8 py-4 font-black">Latest News</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Join 40 Days of Prayer</a></div>
-</div></section></main>}
+</div></section><ContactForm newsletter/></main>}

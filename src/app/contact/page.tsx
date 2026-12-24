@@ -1,4 +1,5 @@
-export default function Page(){return <main className="mx-auto max-w-[1300px] px-6 py-20">
+import ContactForm from "../contact-form";
+export default function Page(){return <main className="mx-auto max-w-[1300px] px-6 py-20"><ContactForm/>
 <p className="font-extrabold tracking-[.3em] text-[#15803d]">CONTACT US</p>
 <h1 className="mt-4 text-6xl font-normal">Visit Southerton SDA Church</h1>
 <p className="mt-6 max-w-3xl text-xl leading-relaxed text-slate-600">You are welcome this Sabbath. Come for Bible study, worship, prayer and fellowship. No membership needed to visit.</p>

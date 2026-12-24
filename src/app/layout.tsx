@@ -2,7 +2,7 @@ import Sticky from "./sticky";import Nav from "./nav";import Chatbot from "./cha
 import "./globals.css";
 const church="Seventh"+"-day Adventist Church";
 export const metadata={title:"Southerton SDA Church | "+church,description:"Growing in Faith. Living in Hope. Sharing Gods Love."};
-const links=[["Home","/"],["About Us","/churches"],["Plan Your Visit","/visit"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Admin Login","/login"],["Contact","/contact"]];
+const links=[["Home","/"],["About Us","/churches"],["Plan Your Visit","/visit"],["Giving","/giving"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Admin Login","/login"],["Contact","/contact"]];
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>
 <header className="sticky top-0 z-50 bg-white text-[#064e2b] shadow-sm"><div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-6 py-3">
 <a href="/" className="flex items-center gap-3"><img src="/logo.webp" alt="SDA logo" className="h-14 w-14 object-contain"/><span className="leading-tight"><b className="block text-lg text-[#15803d]">{church}</b><small className="font-bold text-slate-500">Southerton SDA Church</small></span></a>
