@@ -1,0 +1,66 @@
+"use client";
+import {useState} from "react";
+export default function Extras({d,tab,save}:any){
+const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
+const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
+const [media,setMedia]=useState<any>({});const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
+const field=(obj:any,setObj:any,k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#14532d]">{label}</span>{area?<textarea rows={4} value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>:<input value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>}</label>;
+const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 pt-2">
+<button onClick={()=>save({type:"draft-content",key,value},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
+<button onClick={()=>save({type:"publish-content",key},"Published live.")} className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white">Publish Live</button>
+<button onClick={()=>save({type:"discard-draft",key},"Draft discarded.")} className="rounded-full bg-red-100 px-6 py-3 font-black text-red-700">Discard</button></div>;
+
+if(tab==="Prayer Inbox"){const list=(d.prayers||[]).filter((x:any)=>(filter==="all"||(x.status||"new")===filter)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
+return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
+<div className="flex flex-wrap gap-2"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search name, phone, request..." className="min-w-64 flex-1 rounded-xl border border-emerald-200 p-3"/>
+{["all","new","prayed","contacted"].map(s=><button key={s} onClick={()=>setFilter(s)} className={"rounded-full px-4 py-2 font-black capitalize "+(filter===s?"bg-[#15803d] text-white":"bg-emerald-50 text-[#14532d]")}>{s}</button>)}</div>
+<p className="mt-3 text-sm font-bold text-slate-500">{list.length} private request(s). Never shown public.</p>
+<div className="mt-4 grid gap-4 md:grid-cols-2">{list.map((x:any)=><article key={x.id} className="rounded-2xl bg-emerald-50 p-5">
+<div className="flex justify-between gap-3"><b className="text-lg text-[#14532d]">{x.name||"Anonymous"}</b><span className="rounded-full bg-white px-3 py-1 text-xs font-black uppercase">{x.status||"new"}</span></div>
+<p className="text-sm text-slate-600">{x.phone} {x.church} {x.category}</p><p className="mt-3">{x.request}</p>
+<p className="mt-2 text-xs text-slate-500">{x.created_at?new Date(x.created_at).toLocaleString():""}</p>
+<div className="mt-4 flex flex-wrap gap-2">
+{["prayed","contacted","new"].map(s=><button key={s} onClick={()=>save({type:"prayer-status",id:x.id,status:s},"Marked "+s+".")} className="rounded-full bg-white px-4 py-2 text-sm font-black capitalize text-[#14532d]">{s}</button>)}
+{x.phone&&<a target="_blank" href={"https://wa.me/"+String(x.phone).replace(/\D/g,"")} className="rounded-full bg-[#15803d] px-4 py-2 text-sm font-black text-white">WhatsApp</a>}
+<button onClick={()=>{if(confirm("Delete prayer request?"))save({type:"delete-prayer",id:x.id},"Deleted.")}} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Delete</button>
+</div></article>)}{!list.length&&<p className="font-bold text-slate-600">No requests here.</p>}</div></div>}
+
+if(tab==="Users")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
+<p className="font-bold text-slate-600">Admin publishes and manages users. Editor saves drafts.</p>
+<div className="mt-4 grid gap-3">{(d.users||[]).map((x:any)=><div key={x.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-50 p-5">
+<div><b className="text-lg text-[#14532d]">{x.name}</b><p className="text-sm text-slate-600">{x.email}</p></div>
+<span className="rounded-full bg-white px-4 py-2 font-black capitalize text-[#15803d]">{x.role}</span>
+<div className="flex gap-2">
+<button onClick={()=>save({type:"role",id:x.id,role:"admin"},"Promoted to Admin.")} className="rounded-full bg-[#14532d] px-4 py-2 text-sm font-black text-white">Make Admin</button>
+<button onClick={()=>save({type:"role",id:x.id,role:"editor"},"Changed to Editor.")} className="rounded-full bg-white px-4 py-2 text-sm font-black">Make Editor</button>
+<button onClick={()=>{if(confirm("Remove user?"))save({type:"delete-user",id:x.id},"User removed.")}} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Remove</button>
+</div></div>)}</div></div>;
+
+if(tab==="Media")return <div className="mt-6 grid gap-6 xl:grid-cols-[380px_1fr]">
+<form className="h-fit grid gap-4 rounded-3xl bg-white p-6 shadow-sm" onSubmit={async e=>{e.preventDefault();await save({type:"media",...media},"Picture added to library.");setMedia({})}}>
+<h3 className="text-2xl font-black text-[#14532d]">Add Picture</h3>
+{field(media,setMedia,"name","Picture Name")}{field(media,setMedia,"url","Picture URL")}
+{media.url&&<img src={media.url} alt="" className="h-44 w-full rounded-2xl object-cover"/>}
+<button className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white">Add to Library</button></form>
+<div className="rounded-3xl bg-white p-6 shadow-sm"><p className="font-bold text-slate-600">Click Copy URL, paste into Homepage, Event, News, Sermon or Ministry picture field.</p>
+<div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{(d.media||[]).map((x:any)=><article key={x.id} className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
+<img src={x.url} alt="" className="h-40 w-full object-cover"/><div className="p-4"><b>{x.name}</b>
+<div className="mt-3 flex gap-2"><button onClick={()=>{navigator.clipboard.writeText(x.url);alert("Picture URL copied")}} className="rounded-full bg-[#15803d] px-4 py-2 text-sm font-black text-white">Copy URL</button>
+<button onClick={()=>save({type:"delete-media",id:x.id},"Picture removed.")} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Delete</button></div></div></article>)}
+{!(d.media||[]).length&&<p className="font-bold text-slate-600">Library empty. Add first picture.</p>}</div></div></div>;
+
+if(tab==="Bot")return <div className="mt-6 grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2">
+{field(bot,setBot,"greeting","Bot Greeting",true)}{field(bot,setBot,"whatsapp","WhatsApp Number")}
+{field(bot,setBot,"serviceTimes","Service Times",true)}{field(bot,setBot,"address","Church Address",true)}
+{field(bot,setBot,"pastorContact","Pastor / Elder Contact")}{field(bot,setBot,"customQuestion","Custom Question Keyword")}
+<div className="md:col-span-2">{field(bot,setBot,"customAnswer","Custom Answer",true)}</div>
+<div className="md:col-span-2">{draftButtons("bot",bot)}</div></div>;
+
+return <div className="mt-6 grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2">
+{field(set,setSet,"churchName","Church Name")}{field(set,setSet,"phone","Phone")}
+{field(set,setSet,"email","Email")}{field(set,setSet,"whatsapp","WhatsApp")}
+{field(set,setSet,"address","Address",true)}{field(set,setSet,"serviceTimes","Service Times",true)}
+{field(set,setSet,"seoTitle","SEO Title")}{field(set,setSet,"seoDescription","SEO Description",true)}
+<div className="md:col-span-2">{draftButtons("settings",set)}</div>
+<div className="rounded-2xl bg-emerald-50 p-5 md:col-span-2"><h3 className="font-black text-[#14532d]">Recent Activity</h3>
+{(d.activity||[]).slice(0,10).map((a:any)=><p key={a.id} className="mt-2 text-sm"><b>{a.action}</b> {a.detail} <span className="text-slate-500">{new Date(a.created_at).toLocaleString()}</span></p>)}</div></div>}

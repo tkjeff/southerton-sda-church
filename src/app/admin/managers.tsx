@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import Extras from "./extras";
 export default function Managers({d,tab,save}:any){
 const [f,setF]=useState<any>({status:"draft"});const [q,setQ]=useState("");
 const cfg:any={
@@ -8,12 +9,7 @@ const cfg:any={
 "Sermons":{list:d.sermons||[],type:"sermon",del:"delete-sermon",pub:"publish-sermon",title:"title",fields:[["title","Sermon Title"],["preacher","Preacher"],["date","Date"],["scripture","Scripture"],["description","Description"],["link","Video / Audio Link"],["image","Picture URL"]]},
 "Ministries":{list:d.ministries||[],type:"ministry",del:"delete-ministry",pub:"publish-ministry",title:"name",fields:[["name","Ministry Name"],["leader","Leader"],["meeting","Meeting Time"],["description","Description"],["image","Picture URL"]]}
 };
-if(!cfg[tab])return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm"><h3 className="text-2xl font-black text-[#14532d]">{tab}</h3><p className="mt-2 text-slate-600">Full controls next batch.</p>
-<div className="mt-5 grid gap-3">
-{tab==="Prayer Inbox"&&(d.prayers||[]).map((x:any)=><div key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.phone}<p>{x.request}</p></div>)}
-{tab==="Users"&&(d.users||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.email} <b className="capitalize text-[#15803d]">{x.role}</b></p>)}
-{tab==="Media"&&(d.media||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.url}</p>)}
-</div></div>;
+if(!cfg[tab])return <Extras d={d} tab={tab} save={save}/>;
 const c=cfg[tab];const list=c.list.filter((x:any)=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 grid gap-6 xl:grid-cols-[420px_1fr]">
 <form className="h-fit rounded-3xl bg-white p-6 shadow-sm" onSubmit={async e=>{e.preventDefault();await save({type:c.type,...f},f.id?"Updated.":"Saved as "+(f.status||"draft")+".");setF({status:"draft"})}}>
