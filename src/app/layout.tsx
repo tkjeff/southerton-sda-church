@@ -1,4 +1,5 @@
-import "./globals.css";import Nav from "./nav";import Chatbot from "./chatbot";
+import Sticky from "./sticky";import Nav from "./nav";import Chatbot from "./chatbot";
+import "./globals.css";
 const church="Seventh"+"-day Adventist Church";
 export const metadata={title:"Southerton SDA Church | "+church,description:"Growing in Faith. Living in Hope. Sharing Gods Love."};
 const links=[["Home","/"],["About Us","/churches"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Admin Login","/login"],["Contact","/contact"]];
@@ -14,4 +15,4 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
 <div><b className="text-white">Our Address</b><p className="mt-3 leading-loose">Southerton, Harare, Zimbabwe<br/>Southerton SDA Church<br/>southertonsda@example.com</p></div>
 <div><p className="serif text-3xl italic leading-snug text-white">Reaching People.<br/>Changing Lives.</p></div>
 </div><div className="border-t border-white/10 px-6 py-5 text-center text-sm">2026 {church}. All Rights Reserved. <span className="float-right">Privacy Policy | Terms of Use | Sitemap</span></div></footer>
-</body></html>}
+<Sticky/></body></html>}

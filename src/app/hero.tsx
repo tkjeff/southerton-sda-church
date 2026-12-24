@@ -7,7 +7,7 @@ const slides=[
 export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);const activeSlides=cms.heroImage?[{...slides[0],img:cms.heroImage},...slides.slice(1)]:slides;
 useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%activeSlides.length),5200);return ()=>clearInterval(t)},[]);
 return <section className="relative overflow-hidden" style={{borderRadius:"0 0 56px 56px",margin:0}}>
-{activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
+{cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
 <div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/78 to-[#064e2b]/15"/>
 <div className="absolute inset-0 bg-gradient-to-t from-[#052e16]/85 via-transparent to-transparent"/>
 <div className="relative mx-auto max-w-[1500px] px-6 py-28 lg:py-36"><div className="max-w-3xl">

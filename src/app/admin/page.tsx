@@ -42,7 +42,7 @@ return <main className="min-h-screen bg-[#f0fdf4] text-slate-800 lg:flex">
 
 {tab==="Homepage"&&<div className="mt-6 grid gap-6 xl:grid-cols-2">
 <div className="grid gap-4 rounded-3xl bg-white p-6 shadow-sm">
-{field("heroTitle","Hero Title")}{field("heroSubtitle","Hero Subtitle",true)}<MediaUpload label="Hero Picture" value={home.heroImage||""} onChange={(v:string)=>setHome({...home,heroImage:v})}/>
+{field("heroTitle","Hero Title")}{field("heroSubtitle","Hero Subtitle",true)}<MediaUpload label="Hero Background Video" video value={home.heroVideo||""} onChange={(v:string)=>setHome({...home,heroVideo:v})}/><MediaUpload label="Hero Picture" value={home.heroImage||""} onChange={(v:string)=>setHome({...home,heroImage:v})}/>
 {field("welcomeTitle","Welcome Title")}{field("welcomeText","Welcome Text",true)}
 <MediaUpload label="Praying Picture" value={home.prayingImage||""} onChange={(v:string)=>setHome({...home,prayingImage:v})}/><MediaUpload label="Bible Study Picture" value={home.studyImage||""} onChange={(v:string)=>setHome({...home,studyImage:v})}/><MediaUpload label="Preaching Picture" value={home.preachingImage||""} onChange={(v:string)=>setHome({...home,preachingImage:v})}/><MediaUpload label="Choir Picture" value={home.choirImage||""} onChange={(v:string)=>setHome({...home,choirImage:v})}/>
 <div className="flex flex-wrap gap-2 pt-2">
