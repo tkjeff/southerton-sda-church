@@ -1,8 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 export default function Countdown(){
-const [t,setT]=useState("");
-useEffect(()=>{function tick(){const now=new Date();const next=new Date(now);next.setHours(11,0,0,0);
+const [t,setT]=useState("");const [hour,setHour]=useState(11);useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>{const v=j.content?.find((x:any)=>x.key==="settings")?.value;if(v?.countdownHour)setHour(parseInt(v.countdownHour)||11)}).catch(()=>{})},[hour]);
+useEffect(()=>{function tick(){const now=new Date();const next=new Date(now);next.setHours(hour,0,0,0);
 let add=(6-now.getDay()+7)%7;if(add===0&&now>next)add=7;next.setDate(now.getDate()+add);
 const d=next.getTime()-now.getTime();const days=Math.floor(d/86400000);const hrs=Math.floor(d/3600000)%24;const min=Math.floor(d/60000)%60;const sec=Math.floor(d/1000)%60;
 setT(days+" days "+hrs+" hrs "+min+" min "+sec+" sec")}tick();const id=setInterval(tick,1000);return ()=>clearInterval(id)},[]);

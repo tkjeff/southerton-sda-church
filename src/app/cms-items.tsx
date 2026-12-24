@@ -3,9 +3,10 @@ import {useEffect,useState} from "react";
 export default function CmsItems({kind}:{kind:string}){
 const [items,setItems]=useState<any[]>([]);
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setItems(j[kind]||[])).catch(()=>{})},[kind]);
+useEffect(()=>{if(items.length)document.querySelectorAll("article").forEach((a:any)=>{if(!a.closest("#cms-live"))a.style.display="none"})},[items]);
 if(!items.length)return null;
 const title=kind==="events"?"Latest Church Events":kind==="posts"?"Latest Church News":kind==="sermons"?"Latest Sermons":"Church Ministries";
-return <section className="mx-auto max-w-[1500px] px-6 py-14">
+return <section id="cms-live" className="mx-auto max-w-[1500px] px-6 py-14">
 <p className="font-extrabold tracking-widest text-[#16a34a]">FROM SOUTHERTON DASHBOARD</p>
 <h2 className="mt-3 text-5xl font-normal text-[#064e2b]">{title}</h2>
 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{items.map((x:any)=><article key={x.id} className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">

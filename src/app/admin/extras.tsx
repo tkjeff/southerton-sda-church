@@ -110,6 +110,9 @@ return <div className="mt-6 grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:gri
 {field(set,setSet,"churchName","Church Name")}{field(set,setSet,"phone","Phone")}
 {field(set,setSet,"email","Email")}{field(set,setSet,"whatsapp","WhatsApp")}
 {field(set,setSet,"address","Address",true)}{field(set,setSet,"serviceTimes","Service Times",true)}
+{field(set,setSet,"tagline","Header Tagline")}{field(set,setSet,"countdownHour","Countdown Worship Hour 24h e.g. 11")}
+<div className="md:col-span-2"><MediaUpload label="Church Logo" value={set.logo||""} onChange={(v:string)=>setSet({...set,logo:v})}/></div>
+<div className="md:col-span-2">{field(set,setSet,"footerText","Footer Text",true)}</div>
 {field(set,setSet,"seoTitle","SEO Title")}{field(set,setSet,"seoDescription","SEO Description",true)}
 <div className="md:col-span-2">{draftButtons("settings",set)}</div>
 <div className="rounded-2xl bg-emerald-50 p-5 md:col-span-2"><h3 className="font-black text-[#14532d]">Recent Activity</h3>
