@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 export function useSettings(){const [s,setS]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);return s}
+const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
 <img src={s.logo||"/logo.webp"} alt="Church logo" className="h-14 w-14 object-contain"/>
 <span className="leading-tight"><b className="block text-lg text-[#15803d]">{s.churchName||"?entity-Seventh-day Adventist Church?canonical_name=Seventh-day Adventist Church?"}</b>
