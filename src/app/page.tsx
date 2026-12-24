@@ -1,5 +1,5 @@
-import Hero from "./hero";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";export default async function Home(){let cmsHome:any={};try{await init();const rows=await sql()`SELECT value FROM content WHERE key='home'`;cmsHome=rows[0]?.value||{}}catch{}return <main className="bg-white text-[#052e16]">
-<Hero/>
+import Hero from "./hero";import Countdown from "./countdown";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";export default async function Home(){let cmsHome:any={};try{await init();const rows=await sql()`SELECT value FROM content WHERE key='home'`;cmsHome=rows[0]?.value||{}}catch{}return <main className="bg-white text-[#052e16]">
+<Hero/><Countdown/>
 <section className="mx-auto grid max-w-[1500px] gap-10 px-6 py-16 lg:grid-cols-[1.2fr_.8fr_1fr]">
 <div><p className="font-extrabold tracking-widest text-[#16a34a]">WELCOME HOME</p><h2 className="mt-3 text-5xl font-normal leading-tight text-[#064e2b]">{cmsHome.welcomeTitle||<>A Church Family<br/>for Everyone</>}</h2>
 <p className="mt-5 text-lg leading-loose text-slate-600">{cmsHome.welcomeText||"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here."}</p>
