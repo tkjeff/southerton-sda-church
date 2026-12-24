@@ -4,7 +4,7 @@ import MediaUpload from "./upload";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
 const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
-const [media,setMedia]=useState<any>({});const [pageKey,setPageKey]=useState("page_about");const [pages,setPages]=useState<any>({page_about:get("page_about"),page_contact:get("page_contact"),page_giving:get("page_giving"),page_privacy:get("page_privacy"),page_beliefs:get("page_beliefs"),page_prayer:get("page_prayer")});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
+const [media,setMedia]=useState<any>({});const [newUser,setNewUser]=useState<any>({role:"editor"});const [pageKey,setPageKey]=useState("page_about");const [pages,setPages]=useState<any>({page_about:get("page_about"),page_contact:get("page_contact"),page_giving:get("page_giving"),page_privacy:get("page_privacy"),page_beliefs:get("page_beliefs"),page_prayer:get("page_prayer")});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
 const field=(obj:any,setObj:any,k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#14532d]">{label}</span>{area?<textarea rows={4} value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>:<input value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>}</label>;
 const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 pt-2">
 <button onClick={()=>save({type:"draft-content",key,value},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
@@ -76,7 +76,14 @@ return <div className="mt-6 grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:gri
 <div className="md:col-span-2">{draftButtons(pageKey,pg)}</div>
 <p className="text-sm font-bold text-slate-500 md:col-span-2">Empty fields use default page text. Fill, Save Draft, Publish Live.</p></div>}
 if(tab==="Users")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
-<p className="font-bold text-slate-600">Admin publishes and manages users. Editor saves drafts.</p>
+<p className="font-bold text-slate-600">Only Admin adds users. No public registration. Admin publishes, Editor saves drafts.</p>
+<form className="mt-5 grid gap-3 rounded-2xl bg-[#f0fdf4] p-5 md:grid-cols-2" onSubmit={async e=>{e.preventDefault();await save({type:"create-user",...newUser},"User created. They can now login.");setNewUser({role:"editor"})}}>
+<h3 className="text-2xl font-black text-[#14532d] md:col-span-2">Add Admin / Editor</h3>
+<input required placeholder="Full name" value={newUser.name||""} onChange={e=>setNewUser({...newUser,name:e.target.value})} className="rounded-xl border border-emerald-200 bg-white p-3"/>
+<input required type="email" placeholder="Email" value={newUser.email||""} onChange={e=>setNewUser({...newUser,email:e.target.value})} className="rounded-xl border border-emerald-200 bg-white p-3"/>
+<input required placeholder="Temporary password" value={newUser.password||""} onChange={e=>setNewUser({...newUser,password:e.target.value})} className="rounded-xl border border-emerald-200 bg-white p-3"/>
+<select value={newUser.role} onChange={e=>setNewUser({...newUser,role:e.target.value})} className="rounded-xl border border-emerald-200 bg-white p-3 font-bold"><option value="editor">Editor</option><option value="admin">Admin</option></select>
+<button className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white md:col-span-2">Create User</button></form>
 <div className="mt-4 grid gap-3">{(d.users||[]).map((x:any)=><div key={x.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-50 p-5">
 <div><b className="text-lg text-[#14532d]">{x.name}</b><p className="text-sm text-slate-600">{x.email}</p></div>
 <span className="rounded-full bg-white px-4 py-2 font-black capitalize text-[#15803d]">{x.role}</span>

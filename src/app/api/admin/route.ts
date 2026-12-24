@@ -1,4 +1,4 @@
-import {init,sql,userFrom} from "@/lib/cms";
+import {init,sql,userFrom,hash} from "@/lib/cms";
 export async function GET(req:Request){const u=userFrom(req);if(!u)return Response.json({error:"Login required"},{status:401});await init();const s=sql();
 return Response.json({me:u,content:await s`SELECT * FROM content`,events:await s`SELECT * FROM events ORDER BY id DESC`,posts:await s`SELECT * FROM posts ORDER BY id DESC`,sermons:await s`SELECT * FROM sermons ORDER BY id DESC`,ministries:await s`SELECT * FROM ministries ORDER BY id DESC`,media:await s`SELECT * FROM media ORDER BY id DESC`,revisions:await s`SELECT id,key,created_by,created_at FROM revisions ORDER BY id DESC LIMIT 30`,activity:await s`SELECT * FROM activity ORDER BY id DESC LIMIT 30`,prayers:await s`SELECT * FROM prayer_requests ORDER BY id DESC LIMIT 100`,users:await s`SELECT id,name,email,role,created_at FROM users ORDER BY id`,messages:await s`SELECT * FROM messages ORDER BY id DESC LIMIT 100`})}
 export async function POST(req:Request){const u=userFrom(req);if(!u)return Response.json({error:"Login required"},{status:401});await init();const b=await req.json();const s=sql();
@@ -25,6 +25,8 @@ if(b.type==="media")await s`INSERT INTO media(name,url) VALUES(${b.name},${b.url
 if(b.type==="delete-media")await s`DELETE FROM media WHERE id=${b.id}`;
 if(b.type==="prayer-status")await s`UPDATE prayer_requests SET status=${b.status} WHERE id=${b.id}`;
 if(b.type==="delete-prayer")await s`DELETE FROM prayer_requests WHERE id=${b.id}`;
+if(b.type==="create-user"&&u.role==="admin"){try{await s`INSERT INTO users(name,email,password,role) VALUES(${b.name},${String(b.email).toLowerCase()},${hash(b.password)},${b.role==="admin"?"admin":"editor"})`;await log("Create user",b.email)}catch{return Response.json({error:"Email already exists"},{status:400})}}
+if(b.type==="reset-password"&&u.role==="admin")await s`UPDATE users SET password=${hash(b.password)} WHERE id=${b.id}`;
 if(b.type==="role"&&u.role==="admin"){await s`UPDATE users SET role=${b.role} WHERE id=${b.id}`;await log("Change role",String(b.id))}
 if(b.type==="delete-user"&&u.role==="admin"&&b.id!==u.id)await s`DELETE FROM users WHERE id=${b.id}`;
 if(b.type==="message-status")await s`UPDATE messages SET status=${b.status} WHERE id=${b.id}`;

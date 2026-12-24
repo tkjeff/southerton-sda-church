@@ -21,16 +21,13 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 <div className="relative w-full max-w-lg rounded-[2.5rem] bg-white p-8 shadow-2xl sm:p-11">
 <div className="text-center"><img src="/logo.webp" alt="Southerton logo" className="mx-auto w-20 rounded-full bg-[#f0fdf4] p-2"/>
 <p className="mt-4 font-extrabold tracking-[.25em] text-[#16a34a]">ADMIN PORTAL</p>
-<h2 className="mt-2 text-4xl font-normal text-[#064e2b]">{mode==="login"?"Welcome Back":"Create Account"}</h2>
-<p className="mt-3 leading-relaxed text-[#14532d]">{mode==="login"?"Login to update the Southerton website.":"First registered user becomes Admin. Others join as Editors until promoted."}</p></div>
+<h2 className="mt-2 text-4xl font-normal text-[#064e2b]">Welcome Back</h2>
+<p className="mt-3 leading-relaxed text-[#14532d]">Login only for users created by church Admin. No public registration.</p></div>
 
-<div className="mt-8 grid grid-cols-2 rounded-full bg-[#e6f1f8] p-1.5">
-<button type="button" onClick={()=>{setMode("login");setM("")}} className={`cursor-pointer rounded-full py-3 font-black transition ${mode==="login"?"bg-[#15803d] text-white shadow":"text-[#15803d]"}`}>Login</button>
-<button type="button" onClick={()=>{setMode("register");setM("")}} className={`cursor-pointer rounded-full py-3 font-black transition ${mode==="register"?"bg-[#15803d] text-white shadow":"text-[#15803d]"}`}>Register</button></div>
+
 
 <div className="mt-7 space-y-5">
-{mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Full Name</span>
-<input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="e.g. Pastor John Moyo" className={inp}/></label>}
+
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Email Address</span>
 <input type="email" value={f.email} onChange={e=>setF({...f,email:e.target.value})} placeholder="you@example.com" className={inp}/></label>
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Password</span>
@@ -39,8 +36,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 </div>
 
 <p className="mt-5 min-h-6 text-center font-extrabold text-[#b45309]">{m}</p>
-<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":mode==="login"?"Login to Dashboard":"Register and Open Dashboard"}</button>
-<p className="mt-6 text-center leading-relaxed text-[#14532d]">{mode==="login"?"New to Southerton admin? ":"Already registered? "}
-<button type="button" onClick={()=>setMode(mode==="login"?"register":"login")} className="cursor-pointer font-black text-[#16a34a] underline">{mode==="login"?"Create an account":"Login here"}</button></p>
+<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":"Login to Dashboard"}</button>
+<p className="mt-6 text-center leading-relaxed text-[#14532d]">Need access? Ask church Admin to add you in Dashboard Users.</p>
 <p className="mt-6 border-t border-emerald-100 pt-5 text-center text-sm font-bold text-[#2c4a63]">Secure admin access for authorised Southerton communication team members.</p>
 </div></section></main>}
