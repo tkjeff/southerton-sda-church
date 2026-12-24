@@ -4,7 +4,7 @@ import MediaUpload from "./upload";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
 const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
-const [media,setMedia]=useState<any>({});const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
+const [media,setMedia]=useState<any>({});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
 const field=(obj:any,setObj:any,k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#14532d]">{label}</span>{area?<textarea rows={4} value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>:<input value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>}</label>;
 const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 pt-2">
 <button onClick={()=>save({type:"draft-content",key,value},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
@@ -27,6 +27,38 @@ return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
 </div></article>)}{!list.length&&<p className="font-bold text-slate-600">No requests here.</p>}</div></div>}
 
 if(tab==="Messages")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm"><p className="font-bold text-slate-600">Contact, giving and newsletter enquiries from website.</p><div className="mt-4 grid gap-4 md:grid-cols-2">{(d.messages||[]).map((x:any)=><article key={x.id} className="rounded-2xl bg-emerald-50 p-5"><div className="flex justify-between gap-3"><b className="text-lg text-[#14532d]">{x.name}</b><span className="rounded-full bg-white px-3 py-1 text-xs font-black uppercase">{x.type} {x.status}</span></div><p className="text-sm text-slate-600">{x.phone} {x.email}</p><b className="mt-2 block">{x.subject}</b><p className="mt-1">{x.message}</p><div className="mt-4 flex flex-wrap gap-2">{["read","replied","new"].map(st=><button key={st} onClick={()=>save({type:"message-status",id:x.id,status:st},"Marked "+st+".")} className="rounded-full bg-white px-4 py-2 text-sm font-black capitalize">{st}</button>)}{x.phone&&<a target="_blank" href={"https://wa.me/"+String(x.phone).replace(/\D/g,"")} className="rounded-full bg-[#15803d] px-4 py-2 text-sm font-black text-white">WhatsApp</a>}<button onClick={()=>save({type:"delete-message",id:x.id},"Deleted.")} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Delete</button></div></article>)}{!(d.messages||[]).length&&<p className="font-bold text-slate-600">No messages yet.</p>}</div></div>;
+
+if(tab==="Visit & Leadership"){const leaders=leadPage.leaders||[];
+const upd=(i:number,k:string,val:string)=>{const a=[...leaders];a[i]={...a[i],[k]:val};setLeadPage({...leadPage,leaders:a})};
+return <div className="mt-6 grid gap-6">
+<section className="grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2">
+<h3 className="text-3xl font-black text-[#14532d] md:col-span-2">Plan Your Visit Page</h3>
+{field(visitPage,setVisitPage,"title","Visit Title")}{field(visitPage,setVisitPage,"address","Church Address")}
+<div className="md:col-span-2">{field(visitPage,setVisitPage,"intro","Visit Intro",true)}</div>
+{field(visitPage,setVisitPage,"sabbathSchool","Sabbath School Time")}{field(visitPage,setVisitPage,"divine","Divine Worship Time")}
+{field(visitPage,setVisitPage,"prayerMeeting","Prayer Meeting Time")}{field(visitPage,setVisitPage,"mapQuery","Map Search e.g. Southerton Harare")}
+<div className="md:col-span-2"><MediaUpload label="Visit Hero Image" value={visitPage.heroImage||""} onChange={(v:string)=>setVisitPage({...visitPage,heroImage:v})}/></div>
+<div className="md:col-span-2">{draftButtons("visit",visitPage)}</div></section>
+
+<section className="grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2">
+<h3 className="text-3xl font-black text-[#14532d] md:col-span-2">Leadership Hierarchy Page</h3>
+{field(leadPage,setLeadPage,"title","Leadership Title")}
+<div><MediaUpload label="Leadership Hero Image" value={leadPage.heroImage||""} onChange={(v:string)=>setLeadPage({...leadPage,heroImage:v})}/></div>
+<div className="md:col-span-2">{field(leadPage,setLeadPage,"intro","Leadership Intro",true)}</div>
+<div className="grid gap-4 md:col-span-2">{leaders.map((x:any,i:number)=>
+<article key={i} className="grid gap-3 rounded-2xl bg-emerald-50 p-5 md:grid-cols-2">
+<input placeholder="Leader full name" value={x.name||""} onChange={e=>upd(i,"name",e.target.value)} className="rounded-xl border border-emerald-200 bg-white p-3"/>
+<input placeholder="Role" value={x.role||""} onChange={e=>upd(i,"role",e.target.value)} className="rounded-xl border border-emerald-200 bg-white p-3"/>
+<select value={x.level||"department"} onChange={e=>upd(i,"level",e.target.value)} className="rounded-xl border border-emerald-200 bg-white p-3">
+<option value="pastor">Top: Pastor</option><option value="top">Elders / Board</option><option value="officer">Church Officers</option><option value="department">Department Leaders</option></select>
+<MediaUpload label="Leader Photo" value={x.image||""} onChange={(v:string)=>upd(i,"image",v)}/>
+<textarea placeholder="Description" rows={2} value={x.desc||""} onChange={e=>upd(i,"desc",e.target.value)} className="rounded-xl border border-emerald-200 bg-white p-3 md:col-span-2"/>
+<button onClick={()=>setLeadPage({...leadPage,leaders:leaders.filter((_:any,j:number)=>j!==i)})} className="w-fit rounded-full bg-red-100 px-5 py-2 font-black text-red-700">Remove Leader</button>
+</article>)}</div>
+<button onClick={()=>setLeadPage({...leadPage,leaders:[...leaders,{name:"",role:"New Leader",desc:"",image:"/church.jpg",level:"department"}]})} className="w-fit rounded-full bg-emerald-100 px-6 py-3 font-black text-[#14532d]">+ Add Leader</button>
+<div className="md:col-span-2">{draftButtons("leadership",leadPage)}</div>
+<p className="text-sm font-bold text-slate-500 md:col-span-2">First time: leaders list empty in dashboard until you add/save. Public page shows default hierarchy. Add leaders here, Save Draft, Publish Live to replace defaults.</p>
+</section></div>}
 if(tab==="Users")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
 <p className="font-bold text-slate-600">Admin publishes and manages users. Editor saves drafts.</p>
 <div className="mt-4 grid gap-3">{(d.users||[]).map((x:any)=><div key={x.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-50 p-5">
