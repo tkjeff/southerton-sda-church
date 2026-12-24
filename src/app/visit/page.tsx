@@ -46,7 +46,7 @@ export default function Visit(){return <main className="bg-white text-[#052e16]"
 <section className="bg-[#f0fdf4] px-6 py-16"><div className="mx-auto max-w-[1500px]">
 <p className="text-center font-extrabold tracking-widest text-[#16a34a]">CHURCH LEADERSHIP</p>
 <h2 className="mt-3 text-center text-5xl font-normal text-[#064e2b]">Servant Leaders</h2>
-<p className="mx-auto mt-4 max-w-2xl text-center text-slate-600">Names and photos can be updated by church admin in dashboard as leadership is confirmed.</p>
+<p className="mx-auto mt-4 max-w-2xl text-center text-slate-600">Names and photos can be updated by church admin. <a href="/leadership" className="font-black text-[#15803d]">View full leadership hierarchy</a></p>
 <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{leaders.map(x=>
 <article key={x[0]} className="overflow-hidden rounded-3xl bg-white shadow-sm"><img src={x[2]} alt={x[0]} className="h-56 w-full object-cover"/>
 <div className="p-6"><h3 className="text-2xl font-black text-[#064e2b]">{x[0]}</h3><p className="mt-2 leading-relaxed text-slate-600">{x[1]}</p></div></article>)}
