@@ -4,7 +4,7 @@ import MediaUpload from "./upload";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
 const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
-const [media,setMedia]=useState<any>({});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
+const [media,setMedia]=useState<any>({});const [pageKey,setPageKey]=useState("page_about");const [pages,setPages]=useState<any>({page_about:get("page_about"),page_contact:get("page_contact"),page_giving:get("page_giving"),page_privacy:get("page_privacy"),page_beliefs:get("page_beliefs"),page_prayer:get("page_prayer")});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
 const field=(obj:any,setObj:any,k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#14532d]">{label}</span>{area?<textarea rows={4} value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>:<input value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>}</label>;
 const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 pt-2">
 <button onClick={()=>save({type:"draft-content",key,value},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
@@ -59,6 +59,22 @@ return <div className="mt-6 grid gap-6">
 <div className="md:col-span-2">{draftButtons("leadership",leadPage)}</div>
 <p className="text-sm font-bold text-slate-500 md:col-span-2">First time: leaders list empty in dashboard until you add/save. Public page shows default hierarchy. Add leaders here, Save Draft, Publish Live to replace defaults.</p>
 </section></div>}
+
+if(tab==="Pages"){const pg=pages[pageKey]||{};const setPg=(v:any)=>setPages({...pages,[pageKey]:v});
+return <div className="mt-6 grid gap-4 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2">
+<h3 className="text-3xl font-black text-[#14532d] md:col-span-2">Edit Website Pages</h3>
+<label className="block md:col-span-2"><span className="text-sm font-black text-[#14532d]">Choose Page</span>
+<select value={pageKey} onChange={e=>setPageKey(e.target.value)} className="mt-1 w-full rounded-xl border border-emerald-200 p-3 font-bold">
+<option value="page_about">About Us</option><option value="page_contact">Contact</option><option value="page_giving">Giving</option>
+<option value="page_beliefs">Our Beliefs Intro</option><option value="page_prayer">Prayer Intro</option><option value="page_privacy">Privacy</option></select></label>
+{field(pg,setPg,"kicker","Small Top Label")}{field(pg,setPg,"title","Page Title")}
+<div className="md:col-span-2">{field(pg,setPg,"intro","Intro",true)}</div>
+<div className="md:col-span-2"><MediaUpload label="Hero Image" value={pg.heroImage||""} onChange={(v:string)=>setPg({...pg,heroImage:v})}/></div>
+<div className="md:col-span-2">{field(pg,setPg,"body","Page Body (blank line = new paragraph)",true)}</div>
+{pageKey==="page_giving"&&<>{field(pg,setPg,"ecocash","EcoCash Details",true)}{field(pg,setPg,"bank","Bank Details",true)}
+<div className="md:col-span-2">{field(pg,setPg,"projects","Mission Projects",true)}</div></>}
+<div className="md:col-span-2">{draftButtons(pageKey,pg)}</div>
+<p className="text-sm font-bold text-slate-500 md:col-span-2">Empty fields use default page text. Fill, Save Draft, Publish Live.</p></div>}
 if(tab==="Users")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
 <p className="font-bold text-slate-600">Admin publishes and manages users. Editor saves drafts.</p>
 <div className="mt-4 grid gap-3">{(d.users||[]).map((x:any)=><div key={x.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-50 p-5">

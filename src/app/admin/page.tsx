@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Managers from "./managers";
 import MediaUpload from "./upload";
-const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Messages","Users","Bot","Media","Visit & Leadership","Settings"];
+const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Messages","Users","Bot","Media","Pages","Visit & Leadership","Settings"];
 const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Contact","/contact"]];
 export default function Admin(){
 const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [msg,setMsg]=useState("");

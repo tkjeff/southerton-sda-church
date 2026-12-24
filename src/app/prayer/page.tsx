@@ -1,4 +1,5 @@
 "use client";
+import CmsIntro from "../cms-intro";
 import { useState } from "react";
 export default function Page(){
 const [f,setF]=useState({name:"",phone:"",church:"",category:"Family",request:"",share:false});
