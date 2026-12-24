@@ -73,6 +73,37 @@ const EXTRA:{k:string[];a:string}[]=[
 {k:["publishing","books","literature evangelist","colporteur","steps to christ"],a:"Adventist publishing shares books on Bible, health, family and hope, including Steps to Christ. Literature evangelists visit homes, pray with people and connect them to Bible studies. Ministries: /departments"},
 {k:["religious liberty","freedom","persecution"],a:"Adventists defend religious liberty for everyone, not only ourselves. Faith must be free, never forced by government or church. We advocate Sabbath accommodation, freedom of conscience and respect for all beliefs. Read more: /churches"},
 {k:["climate","environment","nature","animals"],a:"God gave humans stewardship of creation. Adventists care for nature, animals, clean water and environment as part of loving God and neighbours, and Sabbath reminds us earth belongs to Him. Read more: /beliefs"}];
+
+const clean=(v:any):any=>{if(typeof v==="string")return v.startsWith("data:")?"[media]":v.slice(0,1500);
+if(Array.isArray(v))return v.slice(0,30).map(clean);
+if(v&&typeof v==="object"){const o:any={};for(const k of Object.keys(v))if(!/image|video|logo|password/i.test(k))o[k]=clean(v[k]);return o}return v};
+async function siteContext(){try{await init();const s=sql();
+const [content,events,posts,sermons,ministries]=await Promise.all([
+s`SELECT key,value FROM content WHERE key NOT LIKE '%_draft'`,
+s`SELECT title,date,location,description,category FROM events WHERE COALESCE(status,'published')='published' ORDER BY featured DESC,id DESC LIMIT 30`,
+s`SELECT title,excerpt,body,category,created_at FROM posts WHERE published AND COALESCE(status,'published')='published' ORDER BY id DESC LIMIT 20`,
+s`SELECT title,preacher,date,scripture,description,link FROM sermons WHERE status='published' ORDER BY id DESC LIMIT 20`,
+s`SELECT name,leader,meeting,description FROM ministries WHERE status='published' ORDER BY id DESC LIMIT 30`]);
+const pages:any={};for(const c of content as any[])pages[c.key]=clean(c.value);
+return JSON.stringify({websitePagesAndSettings:pages,events:clean(events),news:clean(posts),sermons:clean(sermons),ministries:clean(ministries),
+fixedPages:{visit:"/visit service times map directions",leadership:"/leadership pastor elders officers departments",giving:"/giving tithe offerings EcoCash bank projects",beliefs:"/beliefs 28 fundamental beliefs",prayer:"/prayer",contact:"/contact",events:"/events",sermons:"/resources",news:"/blog",ministries:"/departments"}}).slice(0,18000)
+}catch{return "{}"}}
+async function askAI(message:string,context:string,kb:string){
+const prompt=`You are Adventist Assistant, real AI assistant for Southerton SDA Church, Harare.
+Answer the visitor question deeply, warmly, clearly.
+RULES:
+1. For church facts (events, activities, dates, times, directions, address, leaders, sermons, news, ministries, payment, EcoCash, bank, tithe, projects, contacts) use ONLY LIVE WEBSITE DATA below. Never invent dates, numbers, names or payment details. If not published there, say it is not published yet and direct to /contact or WhatsApp if in data.
+2. For Adventism/Bible questions, answer from Bible based Seventh-day Adventist teaching, explain why, give 1-2 Bible references.
+3. If question mixes both, combine both.
+4. End with one relevant page link like /events /giving /visit /leadership /beliefs.
+5. 100-220 words unless listing events/activities, then clear bullet list.
+LIVE WEBSITE DATA: ${context}
+ADVENTIST KNOWLEDGE MATCH: ${kb}
+QUESTION: ${message}`;
+for(const model of ["gemini-2.5-flash","gemini-2.0-flash"]){try{
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.4,maxOutputTokens:700}})});
+const d=await r.json();const t=d.candidates?.[0]?.content?.parts?.[0]?.text;if(t)return t}catch{}}
+return "";}
 KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();
 let botSettings:any={};try{await init();const rows:any=await sql()`SELECT value FROM content WHERE key='bot'`;botSettings=rows?.[0]?.value||{}}catch{}
 const low=(message||"").toLowerCase();
@@ -86,8 +117,9 @@ const words=m.trim().split(/\s+/).filter(w=>w.length>2);
 const fuzzy=(k:string)=>{if(m.includes(k))return k.includes(" ")?4:3;const kw=k.split(" ");let hit=0;for(const x of kw){if(words.some(w=>stem(w)===stem(x)||(x.length>4&&lev(w,x)<=2)||(x.length>7&&lev(w,x)<=3)))hit++}return hit===kw.length?2.5:hit>0&&kw.length>1?1:0};
 let best:any=null,score=0;
 for(const t of KB){let s=0;for(const k of t.k)s+=fuzzy(k);if(s>score){score=s;best=t}}
-if(best&&score>=2.5)return Response.json({reply:best.a});
-const links="Home /, About /churches, Beliefs /beliefs, Ministries /departments, Sermons /resources, Events /events, News /blog, Prayer /prayer, Contact /contact, Admin Login /login";
-try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`You are Adventist Assistant for Southerton SDA Church in Harare. Answer deeply but clearly in 120 to 180 words from Bible based Adventist teaching. Explain the why, give 1 or 2 Bible references, be warm and never judgemental. Do not only send a link. End with one relevant page link from: ${links}. If unsure, say so and link Contact. Question: ${message}`}]}]})});
-const d=await r.json();const t=d.candidates?.[0]?.content?.parts?.[0]?.text;if(t)return Response.json({reply:t})}catch{}
-return Response.json({reply:"I can answer deeply about Sabbath, the 28 beliefs, Jesus return, death and resurrection, baptism, Ellen White, health, tithe, prophecy, OneVoice27, Pathfinders, service times and finding a church. Please ask in your own words, for example: Why do Adventists worship on Saturday? Or contact us: /contact"})}
+const liveQ=/event|activit|programme|program|happening|this week|this sabbath|next sabbath|payment|pay|ecocash|bank|tithe|offering|giving|donat|direction|where|address|location|map|leader|pastor|elder|sermon|news|ministr|department|visit|service time|what time|contact|whatsapp|phone|announcement|onevoice/i.test(message||"");
+if(liveQ){const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)return Response.json({reply:ai})}
+if(best&&score>=2.5&&!liveQ)return Response.json({reply:best.a});
+const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)return Response.json({reply:ai});
+if(best)return Response.json({reply:best.a});
+return Response.json({reply:"I can answer about Adventism, Sabbath, beliefs, prophecy, health, plus live church events, activities, directions, leaders, sermons, news, ministries and payment/giving details published on this website. Ask me, for example: What events are happening? How do I pay tithe? Who is the pastor? Directions to church? Or contact us: /contact"})}
