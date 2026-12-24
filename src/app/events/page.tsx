@@ -1,3 +1,4 @@
+import CmsItems from "../cms-items";
 const events:any[]=[
 ["Impact Zimbabwe 2027","Evangelism","/impact-zim.jpg","2027 - Zimbabwe wide","The Southern Africa-Indian Ocean Division flagship campaign comes to Zimbabwe. Over 35,000 attended the launch, with more than 12,000 preaching sites planned nationwide and Southerton of them in Southerton territory. Every church, school and ministry joins with a mission component."],
 ["Annual Camp Meeting","Camp Meeting","/event-camp.jpg","August - Districts across Southerton","A week under tents of preaching, Sabbath School, youth and childrens programmes, health talks, music and baptisms. Families camp together for spiritual renewal, the highlight of the Adventist year in Zimbabwe."],
@@ -11,7 +12,7 @@ const events:any[]=[
 ["Public Campus Ministries Seminar","Students","/sermon-youth.jpg","Annual - Universities","Adventist students at public universities trained as peer educators and campus missionaries, integrating their studies with service and outreach."],
 ["Health Expo and Community Service","Health","/hero.jpg","Throughout the year","Free health screening, cooking demonstrations, lifestyle education and community clean-ups, opening doors to share Christs love practically."],
 ["Evangelistic Campaigns and Baptisms","Evangelism","/sermon-baptism.jpg","Throughout the year","Two to three week public preaching series in halls, tents and open grounds, ending with baptisms by immersion as new believers join the church family."]];
-export default function Events(){return <main className="relative text-[#064e2b]">
+export default function Events(){return <main className="relative text-[#064e2b]"><CmsItems kind="events"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/event-camp.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/onevoice27-zim.jpg" alt="OneVoice27 launch in Zimbabwe" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/80 to-transparent"/>
 <div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">FEATURED EVENT</p>

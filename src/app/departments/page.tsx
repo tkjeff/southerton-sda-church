@@ -1,3 +1,4 @@
+import CmsItems from "../cms-items";
 const cats:any[]=[
 ["Nurture and Discipleship","Growing believers of every age into mature followers of Jesus.",[
 ["Sabbath School","The heartbeat of Adventist Bible study every Saturday morning, with classes for children, youth and adults studying the quarterly lesson together.","Bible study classes, mission offerings, fellowship, outreach planning"],
@@ -20,7 +21,7 @@ const cats:any[]=[
 ["Ministerial Association","Supporting, training and mentoring pastors and their families for faithful, effective ministry.","Pastor training, ministerial spouses, evangelism coaching"],
 ["Public Campus Ministries","Supporting Adventist students at public universities and colleges to stand for faith and serve their campuses.","Student associations, peer educator training, campus outreach"],
 ["Possibility Ministries","Affirming the dignity and gifts of people with disabilities, the deaf, blind, orphans and vulnerable groups.","Accessibility, sign language ministry, support groups"]]]];
-export default function Ministries(){return <main className="relative text-[#064e2b]">
+export default function Ministries(){return <main className="relative text-[#064e2b]"><CmsItems kind="ministries"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/choir.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/hero.jpg" alt="Church family serving together" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/85 to-transparent"/>
 <div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">MINISTRIES AND DEPARTMENTS</p>

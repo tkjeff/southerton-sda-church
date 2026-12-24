@@ -1,3 +1,4 @@
+import CmsItems from "../cms-items";
 const sermons:any[]=[
 ["The Blessed Hope","Prophecy","/sermon-pastor.jpg","John 14:1-3","Jesus promised, I will come again. Adventist preaching centres on the literal, visible, glorious return of Christ, the resurrection of the righteous and the end of suffering."],
 ["Remember the Sabbath Day","Sabbath","/sermon-congregation.jpg","Exodus 20:8-11","God blessed and sanctified the seventh day at Creation. Sabbath is rest, worship, family, nature and mercy, a sign we are saved by grace not labour."],
@@ -18,7 +19,7 @@ const series:any[]=[
 ["Family Life Series","Marriage enrichment, parenting, youth challenges, finances and family worship."],
 ["Youth and Campus","Pathfinders, Public Campus Ministries, peer pressure, purpose and leadership."],
 ["Evangelistic Campaigns","Two to three week public meetings ending with baptism, run by Southerton pastors and lay evangelists."]];
-export default function Sermons(){return <main className="relative text-[#064e2b]">
+export default function Sermons(){return <main className="relative text-[#064e2b]"><CmsItems kind="sermons"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/sermon-congregation.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/sermon-pastor.jpg" alt="Adventist pastor preaching" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/85 to-transparent"/>
 <div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">SERMONS AND BIBLE STUDIES</p>

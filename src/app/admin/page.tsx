@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Managers from "./managers";
 const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Users","Bot","Media","Settings"];
-const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/ministries"],["Sermons","/sermons"],["Events","/events"],["News","/news"],["Contact","/contact"]];
+const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Contact","/contact"]];
 export default function Admin(){
 const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [msg,setMsg]=useState("");
 const [path,setPath]=useState("/");const [device,setDevice]=useState("desktop");const [home,setHome]=useState<any>({});
