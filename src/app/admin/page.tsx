@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import Managers from "./managers";
 const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Users","Bot","Media","Settings"];
 const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/ministries"],["Sermons","/sermons"],["Events","/events"],["News","/news"],["Contact","/contact"]];
 export default function Admin(){
@@ -54,17 +55,5 @@ return <main className="min-h-screen bg-[#f0fdf4] text-slate-800 lg:flex">
 <h4 className="mt-6 text-2xl font-black">{home.welcomeTitle||"Welcome"}</h4><p className="mt-2 text-emerald-100">{home.welcomeText||""}</p></div></div>
 <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm"><h3 className="font-black text-[#14532d]">Version History</h3>{(d.revisions||[]).filter((r:any)=>r.key==="home").slice(0,5).map((r:any)=><p key={r.id} className="mt-2 flex justify-between gap-3 text-sm"><span>{new Date(r.created_at).toLocaleString()}</span><button onClick={()=>save({type:"rollback",key:"home",id:r.id},"Rolled back live homepage.")} className="font-black text-[#15803d]">Rollback</button></p>)||<p>No versions yet.</p>}</div></div></div>}
 
-{!["Overview","Preview Website","Homepage"].includes(tab)&&<div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
-<h3 className="text-2xl font-black text-[#14532d]">{tab} Manager</h3>
-<p className="mt-2 text-slate-600">Foundation ready in database. Full add, edit, delete, duplicate and publish controls come in next batch.</p>
-<div className="mt-5 grid gap-3">
-{tab==="Events"&&(d.events||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.title}</b> <span className="ml-2 rounded-full bg-white px-3 py-1 text-xs font-black uppercase">{x.status||"published"}</span><span className="block text-sm text-slate-600">{x.date} {x.location}</span></p>)}
-{tab==="News"&&(d.posts||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.title}</b> <span className="ml-2 rounded-full bg-white px-3 py-1 text-xs font-black uppercase">{x.status||"published"}</span></p>)}
-{tab==="Sermons"&&(d.sermons||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.title}</b> {x.preacher}</p>)}
-{tab==="Ministries"&&(d.ministries||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.leader}</p>)}
-{tab==="Prayer Inbox"&&(d.prayers||[]).map((x:any)=><div key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.phone}<p>{x.request}</p></div>)}
-{tab==="Users"&&(d.users||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.email} <span className="font-black capitalize text-[#15803d]">{x.role}</span></p>)}
-{tab==="Media"&&(d.media||[]).map((x:any)=><p key={x.id} className="rounded-xl bg-emerald-50 p-4"><b>{x.name}</b> {x.url}</p>)}
-{["Bot","Settings"].includes(tab)&&<p className="rounded-xl bg-emerald-50 p-4">Settings editor next batch, saved as draft then published.</p>}
-</div></div>}
+{!["Overview","Preview Website","Homepage"].includes(tab)&&<Managers d={d} tab={tab} save={save}/>}
 </section></main>}
