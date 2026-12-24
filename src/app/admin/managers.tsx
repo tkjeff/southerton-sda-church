@@ -1,26 +1,27 @@
 "use client";
 import {useState} from "react";
 import Extras from "./extras";
+import MediaUpload from "./upload";
 export default function Managers({d,tab,save}:any){
 const [f,setF]=useState<any>({status:"draft"});const [q,setQ]=useState("");
 const cfg:any={
-"Events":{list:d.events||[],type:"event",del:"delete-event",pub:"publish-event",dup:"duplicate-event",title:"title",fields:[["title","Event Title"],["date","Date e.g. 12 April 2026"],["location","Location"],["description","Description"],["image","Picture URL"]]},
-"News":{list:d.posts||[],type:"post",del:"delete-post",pub:"publish-post",dup:"duplicate-post",title:"title",fields:[["title","News Title"],["excerpt","Short Summary"],["body","Full Story"],["category","Category"],["image","Picture URL"]]},
-"Sermons":{list:d.sermons||[],type:"sermon",del:"delete-sermon",pub:"publish-sermon",title:"title",fields:[["title","Sermon Title"],["preacher","Preacher"],["date","Date"],["scripture","Scripture"],["description","Description"],["link","Video / Audio Link"],["image","Picture URL"]]},
-"Ministries":{list:d.ministries||[],type:"ministry",del:"delete-ministry",pub:"publish-ministry",title:"name",fields:[["name","Ministry Name"],["leader","Leader"],["meeting","Meeting Time"],["description","Description"],["image","Picture URL"]]}
+"Events":{list:d.events||[],type:"event",del:"delete-event",pub:"publish-event",dup:"duplicate-event",title:"title",fields:[["title","Event Title"],["date","Date e.g. 12 April 2026"],["location","Location"],["description","Description"],["image","Picture"],["video","Video"]]},
+"News":{list:d.posts||[],type:"post",del:"delete-post",pub:"publish-post",dup:"duplicate-post",title:"title",fields:[["title","News Title"],["excerpt","Short Summary"],["body","Full Story"],["category","Category"],["image","Picture"],["video","Video"]]},
+"Sermons":{list:d.sermons||[],type:"sermon",del:"delete-sermon",pub:"publish-sermon",title:"title",fields:[["title","Sermon Title"],["preacher","Preacher"],["date","Date"],["scripture","Scripture"],["description","Description"],["link","Sermon Video"],["image","Picture"],["video","Video"]]},
+"Ministries":{list:d.ministries||[],type:"ministry",del:"delete-ministry",pub:"publish-ministry",title:"name",fields:[["name","Ministry Name"],["leader","Leader"],["meeting","Meeting Time"],["description","Description"],["image","Picture"],["video","Video"]]}
 };
 if(!cfg[tab])return <Extras d={d} tab={tab} save={save}/>;
 const c=cfg[tab];const list=c.list.filter((x:any)=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 grid gap-6 xl:grid-cols-[420px_1fr]">
 <form className="h-fit rounded-3xl bg-white p-6 shadow-sm" onSubmit={async e=>{e.preventDefault();await save({type:c.type,...f},f.id?"Updated.":"Saved as "+(f.status||"draft")+".");setF({status:"draft"})}}>
 <h3 className="text-2xl font-black text-[#14532d]">{f.id?"Edit":"Add"} {tab.slice(0,-1)}</h3>
-{c.fields.map(([k,label]:any)=><label key={k} className="mt-4 block"><span className="text-sm font-black text-[#14532d]">{label}</span>
+{c.fields.map(([k,label]:any)=>k==="image"||k==="video"||k==="link"?<div key={k} className="mt-4"><MediaUpload label={label} video={k!=="image"} value={f[k]||""} onChange={(v:string)=>setF({...f,[k]:v})}/></div>:<label key={k} className="mt-4 block"><span className="text-sm font-black text-[#14532d]">{label}</span>
 {k==="description"||k==="body"||k==="excerpt"?<textarea rows={4} value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>:
 <input value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 p-3"/>}</label>)}
 <label className="mt-4 block"><span className="text-sm font-black text-[#14532d]">Status</span>
 <select value={f.status||"draft"} onChange={e=>setF({...f,status:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-200 bg-white p-3">
 <option value="draft">Draft, not live</option><option value="published">Published live, Admin only</option></select></label>
-{f.image&&<img src={f.image} alt="" className="mt-4 h-44 w-full rounded-2xl object-cover"/>}
+
 <div className="mt-5 flex gap-2"><button className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white">{f.id?"Update":"Save"}</button>
 {f.id&&<button type="button" onClick={()=>setF({status:"draft"})} className="rounded-full bg-slate-100 px-6 py-3 font-black">Cancel Edit</button>}</div>
 </form>

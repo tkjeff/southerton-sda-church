@@ -12,6 +12,9 @@ await s`ALTER TABLE events ADD COLUMN IF NOT EXISTS featured BOOLEAN DEFAULT fal
 await s`ALTER TABLE posts ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'published'`;
 await s`ALTER TABLE posts ADD COLUMN IF NOT EXISTS category TEXT DEFAULT 'News'`;
 await s`ALTER TABLE prayer_requests ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'new'`;
+await s`ALTER TABLE events ADD COLUMN IF NOT EXISTS video TEXT`;
+await s`ALTER TABLE posts ADD COLUMN IF NOT EXISTS video TEXT`;
+await s`ALTER TABLE ministries ADD COLUMN IF NOT EXISTS video TEXT`;
 await s`CREATE TABLE IF NOT EXISTS sermons(id SERIAL PRIMARY KEY,title TEXT,preacher TEXT,date TEXT,scripture TEXT,description TEXT,image TEXT,link TEXT,status TEXT DEFAULT 'draft',created_at TIMESTAMPTZ DEFAULT now())`;
 await s`CREATE TABLE IF NOT EXISTS ministries(id SERIAL PRIMARY KEY,name TEXT,leader TEXT,description TEXT,image TEXT,meeting TEXT,status TEXT DEFAULT 'draft',created_at TIMESTAMPTZ DEFAULT now())`;
 await s`CREATE TABLE IF NOT EXISTS media(id SERIAL PRIMARY KEY,name TEXT,url TEXT,created_at TIMESTAMPTZ DEFAULT now())`;

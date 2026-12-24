@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import MediaUpload from "./upload";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
 const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
@@ -39,12 +40,12 @@ if(tab==="Users")return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm"
 if(tab==="Media")return <div className="mt-6 grid gap-6 xl:grid-cols-[380px_1fr]">
 <form className="h-fit grid gap-4 rounded-3xl bg-white p-6 shadow-sm" onSubmit={async e=>{e.preventDefault();await save({type:"media",...media},"Picture added to library.");setMedia({})}}>
 <h3 className="text-2xl font-black text-[#14532d]">Add Picture</h3>
-{field(media,setMedia,"name","Picture Name")}{field(media,setMedia,"url","Picture URL")}
-{media.url&&<img src={media.url} alt="" className="h-44 w-full rounded-2xl object-cover"/>}
+{field(media,setMedia,"name","Picture Name")}<MediaUpload label="Picture or Video" video value={media.url||""} onChange={(v:string)=>setMedia({...media,url:v})}/>
+
 <button className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white">Add to Library</button></form>
 <div className="rounded-3xl bg-white p-6 shadow-sm"><p className="font-bold text-slate-600">Click Copy URL, paste into Homepage, Event, News, Sermon or Ministry picture field.</p>
 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{(d.media||[]).map((x:any)=><article key={x.id} className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
-<img src={x.url} alt="" className="h-40 w-full object-cover"/><div className="p-4"><b>{x.name}</b>
+{String(x.url).startsWith("data:video")?<video src={x.url} controls className="h-40 w-full bg-black object-cover"/>:<img src={x.url} alt="" className="h-40 w-full object-cover"/>}<div className="p-4"><b>{x.name}</b>
 <div className="mt-3 flex gap-2"><button onClick={()=>{navigator.clipboard.writeText(x.url);alert("Picture URL copied")}} className="rounded-full bg-[#15803d] px-4 py-2 text-sm font-black text-white">Copy URL</button>
 <button onClick={()=>save({type:"delete-media",id:x.id},"Picture removed.")} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Delete</button></div></div></article>)}
 {!(d.media||[]).length&&<p className="font-bold text-slate-600">Library empty. Add first picture.</p>}</div></div></div>;
