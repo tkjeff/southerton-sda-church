@@ -107,6 +107,8 @@ return "";}
 KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();
 let botSettings:any={};try{await init();const rows:any=await sql()`SELECT value FROM content WHERE key='bot'`;botSettings=rows?.[0]?.value||{}}catch{}
 const low=(message||"").toLowerCase();
+try{const st:any=await sql()`SELECT value FROM content WHERE key='settings'`;const cfg=st?.[0]?.value||{};botSettings={...cfg,...botSettings};
+for(const line of String(cfg.botCustomQA||"").split("\n")){const i=line.indexOf("|");if(i>0&&low.includes(line.slice(0,i).trim().toLowerCase()))return Response.json({reply:line.slice(i+1).trim()})}}catch{}
 if(botSettings.customQuestion&&botSettings.customAnswer&&low.includes(String(botSettings.customQuestion).toLowerCase()))return Response.json({reply:botSettings.customAnswer});
 if(/service time|what time|when.*church|when.*sabbath/.test(low)&&botSettings.serviceTimes)return Response.json({reply:"Our service times: "+botSettings.serviceTimes+" Plan your visit: /visit"});
 if(/address|where.*church|location|directions/.test(low)&&botSettings.address)return Response.json({reply:"Find us at "+botSettings.address+" Directions and map: /visit"});
@@ -122,4 +124,4 @@ if(liveQ){const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)re
 if(best&&score>=2.5&&!liveQ)return Response.json({reply:best.a});
 const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)return Response.json({reply:ai});
 if(best)return Response.json({reply:best.a});
-return Response.json({reply:"I can answer about Adventism, Sabbath, beliefs, prophecy, health, plus live church events, activities, directions, leaders, sermons, news, ministries and payment/giving details published on this website. Ask me, for example: What events are happening? How do I pay tithe? Who is the pastor? Directions to church? Or contact us: /contact"})}
+return Response.json({reply:botSettings.botFallback||"I can answer about Adventism, Sabbath, beliefs, events, directions, leaders, sermons, news, ministries and giving. Or contact us: /contact"})}
