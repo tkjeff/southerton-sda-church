@@ -16,3 +16,9 @@ export function FooterInfo(){const s=useSettings();return <>
 {s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#22c55e] px-6 py-3 font-black text-[#052e16]">WhatsApp Church</a>}</div></>}
 
 export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:s.darkColor||"#052e16"}} className="text-emerald-100">{children}</footer>}
+
+export function DesignVars(){const s=useSettings();useEffect(()=>{const r=document.documentElement.style;
+r.setProperty("--primary",s.primaryColor||"#15803d");r.setProperty("--dark",s.darkColor||"#052e16");
+r.setProperty("--accent",s.accentColor||"#22c55e");r.setProperty("--light",s.lightColor||"#f0fdf4");
+r.setProperty("--heading-font",s.headingFont||"Georgia");r.setProperty("--body-font",s.bodyFont||"Arial");
+r.setProperty("--btn-radius",(s.buttonRadius||999)+"px")},[s]);return null}

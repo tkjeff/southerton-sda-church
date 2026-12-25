@@ -77,3 +77,22 @@ main .text-slate-600{color:#166534!important}
 main .text-\[\#16a34a\]{color:#15803d!important}
 main .bg-white{box-shadow:0 14px 36px rgba(21,128,61,.14)}
 footer{background:#052e16!important}
+
+/* ===== ADMIN DESIGN TOKENS: FULL CONTROL ===== */
+:root{--primary:#15803d;--dark:#052e16;--accent:#22c55e;--light:#f0fdf4;--heading-font:Georgia;--body-font:Arial;--btn-radius:999px}
+body{font-family:var(--body-font),sans-serif!important;color:var(--dark)!important}
+h1,h2,.serif{font-family:var(--heading-font),serif!important}
+main{background:linear-gradient(180deg,#ffffff,var(--light))!important;color:var(--dark)!important}
+footer{background:var(--dark)!important}
+header small{color:var(--primary)!important}
+[class*="bg-[#15803d]"],[class*="bg-[#16a34a]"]{background-color:var(--primary)!important}
+[class*="bg-[#14532d]"],[class*="bg-[#064e2b]"],[class*="bg-[#052e16]"]{background-color:var(--dark)!important}
+[class*="bg-[#22c55e]"]{background-color:var(--accent)!important}
+[class*="bg-[#f0fdf4]"]{background-color:var(--light)!important}
+[class*="text-[#15803d]"],[class*="text-[#16a34a]"]{color:var(--primary)!important}
+[class*="text-[#14532d]"],[class*="text-[#064e2b]"],[class*="text-[#052e16]"]{color:var(--dark)!important}
+[class*="text-[#22c55e]"]{color:var(--accent)!important}
+[class*="border-[#15803d]"],[class*="border-[#16a34a]"]{border-color:var(--primary)!important}
+main h1:not(.text-white),main h2:not(.text-white),main h3:not(.text-white){color:var(--dark)!important}
+button,a[class*="rounded-full"]{border-radius:var(--btn-radius)!important}
+::selection{background:var(--primary)!important;color:white}
