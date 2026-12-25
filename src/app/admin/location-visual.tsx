@@ -28,7 +28,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
    doc.addEventListener("mousemove",mm);doc.addEventListener("mouseup",mu);});
   el.appendChild(h);};
 
- const edgeOf=(el:any,e:any)=>{const r=el.getBoundingClientRect();const m=10;
+ const edgeOf=(el:any,e:any)=>{const r=el.getBoundingClientRect();const m=6;
   const L=Math.abs(e.clientX-r.left)<m,R=Math.abs(e.clientX-r.right)<m,T=Math.abs(e.clientY-r.top)<m,B=Math.abs(e.clientY-r.bottom)<m;
   if(!L&&!R&&!T&&!B)return "";return (T?"n":B?"s":"")+(L?"w":R?"e":"");};
  const edgeResize=(doc:any)=>{
@@ -69,17 +69,18 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
    tag.style.cssText="position:absolute;left:6px;top:6px;z-index:99998;background:#14532d;color:#fff;padding:5px 14px;border-radius:999px;font:800 12px sans-serif;cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.3)";
    tag.addEventListener("mousedown",(e:any)=>{
     e.preventDefault();e.stopPropagation();setSel(id);corner(doc,el,id);
-    const startY=e.clientY;let target="";let after=false;
+    const startY=e.clientY;const startX=e.clientX;const baseOff=loc.offset?.[page+":"+id]||{x:0,y:0};let target="";let after=false;
     const line=doc.createElement("div");
     line.style.cssText="position:fixed;left:0;right:0;height:6px;background:#f59e0b;z-index:99999;pointer-events:none;display:none";
     doc.body.appendChild(line);el.style.opacity=".7";
     const mm=(ev:any)=>{
+     if(!ev.shiftKey)el.style.transform="translate("+(baseOff.x+ev.clientX-startX)+"px,"+(baseOff.y+ev.clientY-startY)+"px)";
      const under=bigs.filter((x:any)=>x!==el).map((x:any)=>({x,r:x.getBoundingClientRect()}))
       .find(({r}:any)=>r.height>10&&ev.clientY>=r.top&&ev.clientY<=r.bottom);
      if(under){target=under.x.getAttribute("data-loc");after=ev.clientY>(under.r.top+under.r.height/2);
       line.style.display="block";line.style.top=(after?under.r.bottom-3:under.r.top-3)+"px";}};
-    const mu=()=>{doc.removeEventListener("mousemove",mm);doc.removeEventListener("mouseup",mu);
-     line.remove();el.style.opacity="";if(target&&Math.abs(startY)>0)reorderBig(id,target,after);};
+    const mu=(ev:any)=>{doc.removeEventListener("mousemove",mm);doc.removeEventListener("mouseup",mu);
+     line.remove();el.style.opacity="";if(ev.shiftKey&&target)reorderBig(id,target,after);else if(!ev.shiftKey)setProp("offset",id,{x:Math.round(baseOff.x+ev.clientX-startX),y:Math.round(baseOff.y+ev.clientY-startY)});};
     doc.addEventListener("mousemove",mm);doc.addEventListener("mouseup",mu);});
    el.appendChild(tag);});
   const smalls=discoverSmalls(doc);
@@ -109,7 +110,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
      siblings.forEach((s:any)=>s.el.style.outline="");
      if(!moved)return;
      const par=el.parentElement;const disp=par?getComputedStyle(par).display:"";
-     if(sibTarget&&(disp==="grid"||disp==="flex")){
+     if(ev.shiftKey&&sibTarget&&(disp==="grid"||disp==="flex")){
       const group=smalls.filter((s:any)=>s.el.parentElement===par);
       const ids=group.map((s:any)=>s.id);
       const from=ids.indexOf(id),to=ids.indexOf(sibTarget.id);
@@ -146,7 +147,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
  const key=page+":"+sel;const hid=loc.hidden?.[key]==="yes";const isSmall=sel.includes("#");
  const selCls="rounded-lg border border-emerald-200 bg-white px-2 py-2 text-sm font-bold";
  return <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm">
-  <p className="font-bold text-slate-600">Master only. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, drop on brother card/link to swap order. <b>Big block:</b> cling green ? label. <b>Bot:</b> cling and drag anywhere. Edge of any box = minimise/resize, drag edge shrink or grow. Orange corner = shape. Save Draft, Publish Live.</p>
+  <p className="font-bold text-slate-600">Master only. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, it stays at new position. Shift+drop on brother card/link only if swapping order. Shift+drag green label only if reordering sections. <b>Big block:</b> cling green ? label. <b>Bot:</b> cling and drag anywhere. Edge of any box = minimise/resize, drag edge shrink or grow. Orange corner = shape. Save Draft, Publish Live.</p>
   <div className="mt-4 flex flex-wrap gap-2">{Object.keys(PAGES).map(k=>
    <button key={k} onClick={()=>{setPage(k);setSel("")}} className={"rounded-full px-4 py-2 font-black "+(page===k?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>{PAGES[k][0]}</button>)}
    <button onClick={()=>setReload(reload+1)} className="rounded-full bg-slate-800 px-4 py-2 font-black text-white">Reload Preview</button></div>

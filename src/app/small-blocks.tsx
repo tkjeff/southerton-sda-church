@@ -38,7 +38,8 @@ export default function SmallBlocks(){
     });
     document.querySelectorAll("[data-loc]").forEach((el:any)=>{
      const k=page+":"+el.getAttribute("data-loc");const sz=loc.size?.[k];
-     if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";el.style.marginLeft="auto";el.style.marginRight="auto";}if(sz.h)el.style.height=sz.h+"px";}});
+     if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";el.style.marginLeft="auto";el.style.marginRight="auto";}if(sz.h)el.style.height=sz.h+"px";}
+     const boff=loc.offset?.[k];if(boff)el.style.transform="translate("+boff.x+"px,"+boff.y+"px)";});
     const bot=document.querySelector('[data-loc="chatbot"] > div') as any;
     if(bot&&loc.botPos){bot.style.left=loc.botPos.left+"%";bot.style.top=loc.botPos.top+"%";bot.style.right="auto";bot.style.bottom="auto";}
     if(bot&&loc.hidden?.[page+":chatbot"]==="yes")bot.style.display="none";
