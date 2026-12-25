@@ -29,11 +29,16 @@ export default function SmallBlocks(){
      const off=loc.offset?.[k];
      if(off)el.style.transform="translate("+off.x+"px,"+off.y+"px)";
      if(loc.radius?.[k]!=null){el.style.borderRadius=Number(loc.radius[k])+"px";el.style.overflow="hidden";}
+     const sz=loc.size?.[k];
+     if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";}if(sz.h)el.style.height=sz.h+"px";}
      const ord=loc.smallOrder?.[k];
      if(ord!=null){el.style.order=String(ord);
       const par=el.parentElement;
       if(par&&getComputedStyle(par).display==="block")par.style.display="flex",par.style.flexDirection="column";}
     });
+    document.querySelectorAll("[data-loc]").forEach((el:any)=>{
+     const k=page+":"+el.getAttribute("data-loc");const sz=loc.size?.[k];
+     if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";el.style.marginLeft="auto";el.style.marginRight="auto";}if(sz.h)el.style.height=sz.h+"px";}});
     const bot=document.querySelector('[data-loc="chatbot"] > div') as any;
     if(bot&&loc.botPos){bot.style.left=loc.botPos.left+"%";bot.style.top=loc.botPos.top+"%";bot.style.right="auto";bot.style.bottom="auto";}
     if(bot&&loc.hidden?.[page+":chatbot"]==="yes")bot.style.display="none";

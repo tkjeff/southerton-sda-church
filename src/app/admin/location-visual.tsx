@@ -27,8 +27,38 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
     if(el.dataset.r)setProp("radius",id,Number(el.dataset.r));};
    doc.addEventListener("mousemove",mm);doc.addEventListener("mouseup",mu);});
   el.appendChild(h);};
+
+ const edgeOf=(el:any,e:any)=>{const r=el.getBoundingClientRect();const m=10;
+  const L=Math.abs(e.clientX-r.left)<m,R=Math.abs(e.clientX-r.right)<m,T=Math.abs(e.clientY-r.top)<m,B=Math.abs(e.clientY-r.bottom)<m;
+  if(!L&&!R&&!T&&!B)return "";return (T?"n":B?"s":"")+(L?"w":R?"e":"");};
+ const edgeResize=(doc:any)=>{
+  if(doc.body.dataset.edgeReady)return;doc.body.dataset.edgeReady="1";
+  doc.addEventListener("mousemove",(e:any)=>{
+   const el=e.target.closest?.("[data-small]")||e.target.closest?.("[data-loc]");
+   if(!el||e.target.dataset?.handle)return;
+   const ed=edgeOf(el,e);
+   el.style.cursor=ed?ed+"-resize":"grab";},true);
+  doc.addEventListener("mousedown",(e:any)=>{
+   if(e.target.dataset?.handle)return;
+   const el=e.target.closest?.("[data-small]")||e.target.closest?.("[data-loc]");
+   if(!el)return;const ed=edgeOf(el,e);if(!ed)return;
+   e.preventDefault();e.stopPropagation();
+   const id=el.dataset.small||el.getAttribute("data-loc");setSel(id);
+   const r=el.getBoundingClientRect();const sx=e.clientX,sy=e.clientY;
+   const mm=(ev:any)=>{
+    let w=r.width,h=r.height;
+    if(ed.includes("e"))w=r.width+(ev.clientX-sx);
+    if(ed.includes("w"))w=r.width-(ev.clientX-sx);
+    if(ed.includes("s"))h=r.height+(ev.clientY-sy);
+    if(ed.includes("n"))h=r.height-(ev.clientY-sy);
+    w=Math.max(30,w);h=Math.max(20,h);
+    el.style.width=w+"px";el.style.maxWidth="none";el.style.height=h+"px";
+    el.dataset.w=String(Math.round(w));el.dataset.h=String(Math.round(h));};
+   const mu=()=>{doc.removeEventListener("mousemove",mm);doc.removeEventListener("mouseup",mu);
+    if(el.dataset.w)setProp("size",id,{w:Number(el.dataset.w),h:Number(el.dataset.h)});};
+   doc.addEventListener("mousemove",mm);doc.addEventListener("mouseup",mu);},true);};
  const setup=()=>{
-  const doc=frame.current?.contentDocument;if(!doc)return;
+  const doc=frame.current?.contentDocument;if(!doc)return;edgeResize(doc);
   const bigs=([...doc.querySelectorAll("[data-loc]")] as any[]).filter((el:any)=>!["chatbot","sticky"].includes(el.getAttribute("data-loc")));
   bigs.forEach((el:any)=>{
    const id=el.getAttribute("data-loc");
@@ -116,7 +146,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
  const key=page+":"+sel;const hid=loc.hidden?.[key]==="yes";const isSmall=sel.includes("#");
  const selCls="rounded-lg border border-emerald-200 bg-white px-2 py-2 text-sm font-bold";
  return <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm">
-  <p className="font-bold text-slate-600">Master only. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, drop on brother card/link to swap order. <b>Big block:</b> cling green ? label. <b>Bot:</b> cling and drag anywhere. Orange ? corner = shape. Save Draft, Publish Live.</p>
+  <p className="font-bold text-slate-600">Master only. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, drop on brother card/link to swap order. <b>Big block:</b> cling green ? label. <b>Bot:</b> cling and drag anywhere. Edge of any box = minimise/resize, drag edge shrink or grow. Orange corner = shape. Save Draft, Publish Live.</p>
   <div className="mt-4 flex flex-wrap gap-2">{Object.keys(PAGES).map(k=>
    <button key={k} onClick={()=>{setPage(k);setSel("")}} className={"rounded-full px-4 py-2 font-black "+(page===k?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>{PAGES[k][0]}</button>)}
    <button onClick={()=>setReload(reload+1)} className="rounded-full bg-slate-800 px-4 py-2 font-black text-white">Reload Preview</button></div>
