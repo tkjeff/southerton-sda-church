@@ -23,30 +23,32 @@ export default function SmallBlocks(){
    if(stop)return;
    const loc=j.content?.find((x:any)=>x.key==="location")?.value||{};
    const apply=()=>{
+    const isMob=window.innerWidth<=768;const mob=isMob?(loc.mobile||{}):{};
+    const eff:any={...loc,offset:{...(loc.offset||{}),...(mob.offset||{})},size:{...(loc.size||{}),...(mob.size||{})},hidden:{...(loc.hidden||{}),...(mob.hidden||{})},radius:{...(loc.radius||{}),...(mob.radius||{})},smallOrder:{...(loc.smallOrder||{}),...(mob.smallOrder||{})},botPos:mob.botPos||loc.botPos,stickyBottom:mob.stickyBottom??loc.stickyBottom};
     discoverSmalls(document).forEach(({el,id}:any)=>{
      const k=page+":"+id;
-     if(loc.hidden?.[k]==="yes")el.style.display="none";
-     const off=loc.offset?.[k];
-     if(off)el.style.transform="translate("+off.x+"px,"+off.y+"px)";
-     if(loc.radius?.[k]!=null){el.style.borderRadius=Number(loc.radius[k])+"px";el.style.overflow="hidden";}
-     const sz=loc.size?.[k];
-     if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";}if(sz.h)el.style.height=sz.h+"px";}
-     const ord=loc.smallOrder?.[k];
+     if(eff.hidden?.[k]==="yes")el.style.display="none";
+     const off=eff.offset?.[k];
+     if(off){const ox=isMob?Math.max(-40,Math.min(40,off.x)):off.x;el.style.transform="translate("+ox+"px,"+off.y+"px)";}
+     if(eff.radius?.[k]!=null){el.style.borderRadius=Number(eff.radius[k])+"px";el.style.overflow="hidden";}
+     const sz=eff.size?.[k];
+     if(sz){if(sz.w){el.style.width=(isMob?Math.min(sz.w,window.innerWidth-16):sz.w)+"px";el.style.maxWidth="100%";}if(sz.h)el.style.height=sz.h+"px";}
+     const ord=eff.smallOrder?.[k];
      if(ord!=null){el.style.order=String(ord);
       const par=el.parentElement;
       if(par&&getComputedStyle(par).display==="block")par.style.display="flex",par.style.flexDirection="column";}
     });
     document.querySelectorAll("[data-loc]").forEach((el:any)=>{
-     const k=page+":"+el.getAttribute("data-loc");const sz=loc.size?.[k];
+     const k=page+":"+el.getAttribute("data-loc");const sz=eff.size?.[k];
      if(sz){if(sz.w){el.style.width=sz.w+"px";el.style.maxWidth="none";el.style.marginLeft="auto";el.style.marginRight="auto";}if(sz.h)el.style.height=sz.h+"px";}
-     const boff=loc.offset?.[k];if(boff)el.style.transform="translate("+boff.x+"px,"+boff.y+"px)";});
+     const boff=eff.offset?.[k];if(boff)el.style.transform="translate("+boff.x+"px,"+boff.y+"px)";});
     const bot=document.querySelector('[data-loc="chatbot"] > div') as any;
-    if(bot&&loc.botPos){bot.style.left=loc.botPos.left+"%";bot.style.top=loc.botPos.top+"%";bot.style.right="auto";bot.style.bottom="auto";}
-    if(bot&&loc.hidden?.[page+":chatbot"]==="yes")bot.style.display="none";
+    if(bot&&eff.botPos){bot.style.left=eff.botPos.left+"%";bot.style.top=eff.botPos.top+"%";bot.style.right="auto";bot.style.bottom="auto";}
+    if(bot&&eff.hidden?.[page+":chatbot"]==="yes")bot.style.display="none";
     const sticky=document.querySelector('[data-loc="sticky"] > nav') as any;
-    if(sticky&&loc.stickyBottom!=null)sticky.style.bottom=loc.stickyBottom+"px";
+    if(sticky&&eff.stickyBottom!=null)sticky.style.bottom=eff.stickyBottom+"px";
    };
-   apply();const t=setTimeout(apply,600);const t2=setTimeout(apply,1600);
+   apply();window.addEventListener('resize',apply);const t=setTimeout(apply,600);const t2=setTimeout(apply,1600);
    return ()=>{clearTimeout(t);clearTimeout(t2)};
   }).catch(()=>{});
   return ()=>{stop=true};
