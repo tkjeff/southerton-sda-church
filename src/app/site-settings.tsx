@@ -22,3 +22,8 @@ r.setProperty("--primary",s.primaryColor||"#15803d");r.setProperty("--dark",s.da
 r.setProperty("--accent",s.accentColor||"#22c55e");r.setProperty("--light",s.lightColor||"#f0fdf4");
 r.setProperty("--heading-font",s.headingFont||"Georgia");r.setProperty("--body-font",s.bodyFont||"Arial");
 r.setProperty("--btn-radius",(s.buttonRadius||999)+"px");r.setProperty("--card-radius",(s.cardRadius||24)+"px");r.setProperty("--image-radius",(s.imageRadius||28)+"px");r.setProperty("--input-radius",(s.inputRadius||12)+"px");r.setProperty("--shadow",(s.shadowStrength||14)+"px")},[s]);return null}
+
+export function FooterLinks(){const s=useSettings();const links=s.footerLinks?String(s.footerLinks).split("\n").map((l:string)=>l.split("|").map(x=>x.trim())).filter((l:any)=>l[0]&&l[1]):[["Home","/"],["About Us","/churches"],["Plan Your Visit","/visit"],["Giving","/giving"],["Our Beliefs","/beliefs"],["Ministries","/departments"]];
+return <div><b className="text-white">{s.quickLinksTitle||"Quick Links"}</b>{links.map((l:any)=><a key={l[0]+l[1]} href={l[1]} className="mt-3 block hover:text-white">{l[0]}</a>)}</div>}
+export function FooterSlogan(){const s=useSettings();return <div><p className="serif text-3xl italic leading-snug text-white">{s.footerSlogan||"Reaching People. Changing Lives."}</p></div>}
+export function Copyright(){const s=useSettings();return <span>{s.copyrightText||"2026 Seventh-day Adventist Church. All Rights Reserved."}</span>}
