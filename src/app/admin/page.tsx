@@ -20,7 +20,7 @@ return <main className="min-h-screen bg-[#f0fdf4] text-slate-800 lg:flex">
 <p className="text-xs font-black tracking-[.25em] text-emerald-300">SOUTHERTON SDA</p>
 <h1 className="mt-2 text-3xl font-black leading-tight">Church Control Centre</h1>
 <p className="mt-2 text-sm text-emerald-100">Role: <b className="capitalize">{d.me?.role}</b></p>
-<nav className="mt-6 flex gap-2 overflow-x-auto lg:grid">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#14532d]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
+<nav className="mt-6 flex gap-2 overflow-x-auto lg:grid">{tabs.filter(t=>d.me?.role==="admin"||!["Users","Settings"].includes(t)).map(t=><button key={t} onClick={()=>setTab(t)} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#14532d]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
 <button onClick={async()=>{await save({type:"logout"},"Logged out");location.href="/login"}} className="mt-6 w-full rounded-xl bg-red-600 px-4 py-3 font-black text-white">Logout</button>
 </aside>
 <section className="min-w-0 flex-1 p-5 md:p-8">
