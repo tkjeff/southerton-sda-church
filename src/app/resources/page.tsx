@@ -1,4 +1,4 @@
-import {Txt} from "../cms-intro";
+import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
 import SermonTools from "../sermon-tools";
 import CmsItems from "../cms-items";
 const sermons:any[]=[
@@ -21,7 +21,7 @@ const series:any[]=[
 ["Family Life Series","Marriage enrichment, parenting, youth challenges, finances and family worship."],
 ["Youth and Campus","Pathfinders, Public Campus Ministries, peer pressure, purpose and leadership."],
 ["Evangelistic Campaigns","Two to three week public meetings ending with baptism, run by Southerton pastors and lay evangelists."]];
-export default function Sermons(){return <main className="relative text-[#064e2b]"><SermonTools/><CmsItems kind="sermons"/>
+export default async function Sermons(){let v:any={};try{await init();const rows=await sql()`SELECT value FROM content WHERE key=\'page_resources\'`;v=rows[0]?.value||{}}catch{}const P=(f:string,d:any)=>v[f]?String(v[f]).split("\n").map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):d;return <main className="relative text-[#064e2b]"><SermonTools/><CmsItems kind="sermons"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/sermon-congregation.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/sermon-pastor.jpg" alt="Adventist pastor preaching" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/85 to-transparent"/>
 <div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">SERMONS AND BIBLE STUDIES</p>
@@ -43,12 +43,12 @@ export default function Sermons(){return <main className="relative text-[#064e2b
 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{series.map((s:any)=><article key={s[0]} className="rounded-3xl bg-white/92 p-8 shadow-sm"><h3 className="text-2xl text-[#15803d]">{s[0]}</h3><p className="mt-3 leading-relaxed text-slate-600">{s[1]}</p></article>)}</div></div></section>
 
 <section className="mx-auto max-w-[1300px] px-6 py-20"><div className="text-center"><p className="font-extrabold tracking-widest text-[#16a34a]">WORSHIP LIFE</p><h2 className="mt-3 text-5xl font-normal">Inside an Adventist Sabbath</h2></div>
-<div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["/sermon-study.jpg","Sabbath School","Small group Bible study for every age."],["/sermon-choir.jpg","Music and Choir","Hymns and special music lifting hearts to God."],["/sermon-pathfinders.jpg","Pathfinders","Youth in uniform learning leadership and service."],["/sermon-baptism.jpg","Baptism","New believers buried and risen with Christ."]].map((g:any)=><figure key={g[1]} className="overflow-hidden rounded-t-[5rem] rounded-b-3xl bg-white/92 shadow-sm"><img src={g[0]} alt={g[1]} className="h-64 w-full object-cover motion-img"/><figcaption className="p-6"><b className="text-xl text-[#15803d]">{g[1]}</b><p className="mt-2 text-slate-600">{g[2]}</p></figcaption></figure>)}</div>
+<div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{P("series",[["/sermon-study.jpg","Sabbath School","Small group Bible study for every age."],["/sermon-choir.jpg","Music and Choir","Hymns and special music lifting hearts to God."],["/sermon-pathfinders.jpg","Pathfinders","Youth in uniform learning leadership and service."],["/sermon-baptism.jpg","Baptism","New believers buried and risen with Christ."]]).map((g:any)=><figure key={g[1]} className="overflow-hidden rounded-t-[5rem] rounded-b-3xl bg-white/92 shadow-sm"><img src={g[0]} alt={g[1]} className="h-64 w-full object-cover motion-img"/><figcaption className="p-6"><b className="text-xl text-[#15803d]">{g[1]}</b><p className="mt-2 text-slate-600">{g[2]}</p></figcaption></figure>)}</div>
 
 <div className="mt-16 grid gap-6 md:grid-cols-2">
 <div className="rounded-3xl bg-white/92 p-9 shadow-sm"><h3 className="text-3xl text-[#15803d]">Watch Adventist Sermons Online</h3>
 <p className="mt-4 leading-relaxed text-slate-600">Trusted Adventist media ministries broadcast sermons and Bible studies daily.</p>
-<div className="mt-6 flex flex-wrap gap-3">{[["Hope Channel","https://www.hopetv.org"],["3ABN","https://3abn.org"],["Amazing Facts","https://www.amazingfacts.org"],["It Is Written","https://itiswritten.com"],["Voice of Prophecy","https://www.voiceofprophecy.com"]].map((l:any)=><a key={l[0]} href={l[1]} target="_blank" className="rounded-full bg-[#15803d] px-5 py-3 font-black text-white">{l[0]}</a>)}</div></div>
+<div className="mt-6 flex flex-wrap gap-3">{P("links",[["Hope Channel","https://www.hopetv.org"],["3ABN","https://3abn.org"],["Amazing Facts","https://www.amazingfacts.org"],["It Is Written","https://itiswritten.com"],["Voice of Prophecy","https://www.voiceofprophecy.com"]]).map((l:any)=><a key={l[0]} href={l[1]} target="_blank" className="rounded-full bg-[#15803d] px-5 py-3 font-black text-white">{l[0]}</a>)}</div></div>
 <div className="rounded-3xl bg-[#15803d] p-9 text-white"><h3 className="text-3xl">Request a Bible Study or Speaker</h3>
 <p className="mt-4 leading-relaxed text-emerald-100">Want free Bible studies at home, a prophecy seminar at your church, or prayer after a sermon? Contact Southerton and we will connect you.</p>
 <div className="mt-6 flex flex-wrap gap-3"><a href="/contact" className="rounded-full bg-white px-6 py-3 font-black text-[#15803d]">Request Bible Study</a><a href="/prayer" className="rounded-full border-2 border-white px-6 py-3 font-black">Request Prayer</a></div></div>
