@@ -8,7 +8,7 @@ export default function Admin(){
 const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [msg,setMsg]=useState("");
 const [path,setPath]=useState("/");const [device,setDevice]=useState("desktop");const [home,setHome]=useState<any>({});
 async function load(){const r=await fetch("/api/admin");if(r.status===401){location.href="/login";return}const j=await r.json();setD(j);
-const draft=j.content?.find((c:any)=>c.key==="home_draft")?.value;const live=j.content?.find((c:any)=>c.key==="home")?.value;setHome(draft||live||{})}
+const draft=j.content?.find((c:any)=>c.key==="home_draft")?.value;const live=j.content?.find((c:any)=>c.key==="home")?.value;const clean=(o:any)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!==""&&v!=null));setHome({heroTitle:"Southerton SDA Church",heroSubtitle:"Growing in Faith. Living in Hope. Sharing Gods Love.",heroImage:"/hero1.jpg",welcomeTitle:"A Church Family for Everyone",welcomeText:"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here.",prayingImage:"/praying.jpg",...clean(live),...clean(draft)})}
 useEffect(()=>{load()},[]);
 async function save(body:any,text="Saved"){const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));setMsg(r.ok?text:(j.error||"Failed"));await load()}
 if(!d)return <main className="min-h-screen bg-[#f0fdf4] p-10 text-[#14532d]"><h1 className="text-4xl font-black">Loading Southerton Control Centre...</h1></main>;

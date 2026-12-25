@@ -18,7 +18,7 @@ export default function VisualEditor(){
  useEffect(()=>{fetch("/api/admin").then(async r=>{if(r.status===401){location.href="/login";return}const j=await r.json();
   const draft=j.content?.find((c:any)=>c.key==="home_draft")?.value;
   const live=j.content?.find((c:any)=>c.key==="home")?.value;
-  setHome({...DEFAULTS,...(live||{}),...(draft||{})});
+  const clean=(o:any)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!==""&&v!=null));setHome({...DEFAULTS,...clean(live),...clean(draft)});
   setMsg(draft?"Draft loaded. Not live yet.":"Live content loaded in every input.");
  }).catch(()=>setMsg("Could not load content."))},[]);
  function sync(key:string,value:string){
