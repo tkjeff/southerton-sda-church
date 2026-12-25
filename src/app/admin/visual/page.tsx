@@ -1,65 +1,81 @@
 "use client";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
+const FIELDS=[
+ ["heroTitle","Hero Title","text"],["heroSubtitle","Hero Subtitle","area"],
+ ["heroImage","Hero Picture","image"],["welcomeTitle","Welcome Title","text"],
+ ["welcomeText","Welcome Text","area"],["prayingImage","Welcome Picture","image"],
+ ["announcementTitle","Announcement Title","text"],["announcementText","Announcement Text","area"],
+ ["oneVoiceTitle","OneVoice / Mission Title","text"],["oneVoiceText","OneVoice / Mission Text","area"],
+ ["oneVoiceImage","OneVoice Picture","image"],["heroVideo","Hero Background Video","text"],
+] as const;
+const DEFAULTS:any={heroTitle:"Southerton SDA Church",heroSubtitle:"Growing in Faith. Living in Hope. Sharing Gods Love.",heroImage:"/hero1.jpg",welcomeTitle:"A Church Family for Everyone",welcomeText:"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here.",prayingImage:"/praying.jpg"};
 export default function VisualEditor(){
  const frame=useRef<HTMLIFrameElement>(null);
- const [sel,setSel]=useState<any>(null);
+ const [home,setHome]=useState<any>(DEFAULTS);
+ const [active,setActive]=useState("heroTitle");
  const [device,setDevice]=useState("100%");
+ const [msg,setMsg]=useState("Loading current live content...");
+ useEffect(()=>{fetch("/api/admin").then(async r=>{if(r.status===401){location.href="/login";return}const j=await r.json();
+  const draft=j.content?.find((c:any)=>c.key==="home_draft")?.value;
+  const live=j.content?.find((c:any)=>c.key==="home")?.value;
+  setHome({...DEFAULTS,...(live||{}),...(draft||{})});
+  setMsg(draft?"Draft loaded. Not live yet.":"Live content loaded in every input.");
+ }).catch(()=>setMsg("Could not load content."))},[]);
+ function sync(key:string,value:string){
+  setHome((h:any)=>({...h,[key]:value}));
+  const doc=frame.current?.contentDocument; if(!doc) return;
+  doc.querySelectorAll(`[data-edit="${key}"]`).forEach((el:any)=>{ if(el.tagName==="IMG") el.src=value; else if(el.innerText!==value) el.innerText=value; });
+ }
  function setup(){
   const doc=frame.current?.contentDocument; if(!doc) return;
   const style=doc.createElement("style");
-  style.textContent=".ve-hover{outline:3px solid #22c55e!important;outline-offset:2px;cursor:pointer!important}.ve-sel{outline:3px solid #14532d!important;outline-offset:2px}";
+  style.textContent="[data-edit]{cursor:pointer!important}[data-edit]:hover{outline:3px solid #22c55e!important;outline-offset:3px}.ve-sel{outline:4px solid #f59e0b!important;outline-offset:3px}";
   doc.head.appendChild(style);
-  doc.querySelectorAll("h1,h2,h3,h4,p,span,img,a,button,section").forEach((el:any)=>{
-   el.addEventListener("mouseenter",()=>el.classList.add("ve-hover"));
-   el.addEventListener("mouseleave",()=>el.classList.remove("ve-hover"));
-   el.addEventListener("click",(e:any)=>{
-    e.preventDefault(); e.stopPropagation();
-    doc.querySelectorAll(".ve-sel").forEach((x:any)=>x.classList.remove("ve-sel"));
-    el.classList.add("ve-sel");
-    const isImg=el.tagName==="IMG";
-    if(!isImg && ["H1","H2","H3","H4","P","SPAN"].includes(el.tagName)) el.contentEditable="true";
-    setSel({el,tag:el.tagName,isImg,text:el.innerText||"",src:el.src||""});
+  doc.querySelectorAll("[data-edit]").forEach((el:any)=>{
+   const key=el.getAttribute("data-edit");
+   if(el.tagName!=="IMG") el.contentEditable="true";
+   el.addEventListener("click",(e:any)=>{e.preventDefault();e.stopPropagation();
+    doc.querySelectorAll(".ve-sel").forEach((x:any)=>x.classList.remove("ve-sel")); el.classList.add("ve-sel");
+    setActive(key); setTimeout(()=>document.getElementById("field-"+key)?.scrollIntoView({behavior:"smooth",block:"center"}),50);
    },true);
+   el.addEventListener("input",()=>{ if(el.tagName!=="IMG") setHome((h:any)=>({...h,[key]:el.innerText})); });
   });
+  // apply loaded values to preview
+  Object.entries(home).forEach(([k,v]:any)=>{doc.querySelectorAll(`[data-edit="${k}"]`).forEach((el:any)=>{if(el.tagName==="IMG")el.src=v;else el.innerText=v})});
  }
- function size(d:number){ if(!sel) return; const s=parseFloat(getComputedStyle(sel.el).fontSize)||16; sel.el.style.fontSize=(s+d)+"px"; }
- function upload(e:any){ const f=e.target.files?.[0]; if(!f||!sel) return; sel.el.src=URL.createObjectURL(f); setSel({...sel,src:sel.el.src}); }
+ async function save(body:any){const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.ok}
+ async function draft(){setMsg(await save({type:"draft-content",key:"home",value:home})?"Draft saved. Not live yet.":"Draft failed.")}
+ async function publish(){ if(await save({type:"draft-content",key:"home",value:home}) && await save({type:"publish-content",key:"home"})){setMsg("Published live. Refreshing preview..."); frame.current?.contentWindow?.location.reload();} else setMsg("Publish failed."); }
+ function upload(key:string,e:any){const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>sync(key,String(r.result)); r.readAsDataURL(f);}
  return <main className="flex h-screen flex-col bg-[#052e16] text-white">
   <header className="flex flex-wrap items-center gap-3 px-5 py-3">
-   <b className="text-lg">Visual Editor ? Southerton</b>
-   <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold">PHASE 1: CLICK TO EDIT PREVIEW</span>
-   <div className="ml-auto flex gap-2">
+   <b className="text-lg">Visual Editor ? Southerton</b><span className="text-sm font-bold text-emerald-200">{msg}</span>
+   <div className="ml-auto flex flex-wrap gap-2">
     {["100%","768px","390px"].map(w=><button key={w} onClick={()=>setDevice(w)} className={"rounded-full px-4 py-2 text-sm font-black "+(device===w?"bg-[#22c55e] text-[#052e16]":"bg-white/10")}>{w==="100%"?"Desktop":w==="768px"?"Tablet":"Mobile"}</button>)}
-    <a href="/admin" className="rounded-full bg-white px-4 py-2 text-sm font-black text-[#14532d]">Back to Admin</a>
+    <button onClick={draft} className="rounded-full bg-slate-800 px-5 py-2 text-sm font-black">Save Draft</button>
+    <button onClick={publish} className="rounded-full bg-[#22c55e] px-5 py-2 text-sm font-black text-[#052e16]">Publish Live</button>
+    <a href="/admin" className="rounded-full bg-white px-4 py-2 text-sm font-black text-[#14532d]">Admin</a>
    </div>
   </header>
   <div className="flex min-h-0 flex-1">
    <div className="flex flex-1 justify-center overflow-auto bg-[#d1fae5] p-3">
     <iframe ref={frame} onLoad={setup} src="/" title="Southerton visual preview" className="h-full bg-white shadow-2xl transition-all" style={{width:device}}/>
    </div>
-   <aside className="w-[320px] shrink-0 overflow-auto bg-white p-5 text-[#052e16]">
-    {!sel && <><h2 className="text-xl font-black">Click anything</h2><p className="mt-3 leading-relaxed text-slate-600">Scroll the real homepage. Click text to type. Click an image to replace it. Options for that item appear here.</p></>}
-    {sel && <>
-     <p className="text-xs font-black tracking-widest text-[#15803d]">SELECTED: {sel.tag}</p>
-     {sel.isImg ? <>
-      <img src={sel.src} alt="" className="mt-4 w-full rounded-2xl object-cover"/>
-      <label className="mt-5 block cursor-pointer rounded-full bg-[#15803d] px-5 py-3 text-center font-black text-white">Replace / Upload Image<input type="file" accept="image/*" className="hidden" onChange={upload}/></label>
-      <button onClick={()=>{sel.el.style.display="none";setSel(null)}} className="mt-3 w-full rounded-full border-2 border-red-200 px-5 py-3 font-black text-red-600">Delete Image</button>
-     </> : <>
-      <p className="mt-3 rounded-2xl bg-[#f0fdf4] p-4 font-bold">{sel.text||"(empty text)"}</p>
-      <p className="mt-3 text-sm text-slate-500">Type directly on the page text.</p>
-      <div className="mt-5 grid grid-cols-4 gap-2">
-       <button onClick={()=>sel.el.style.fontWeight=sel.el.style.fontWeight==="900"?"":"900"} className="rounded-xl bg-[#14532d] py-3 font-black text-white">B</button>
-       <button onClick={()=>sel.el.style.fontStyle=sel.el.style.fontStyle==="italic"?"":"italic"} className="rounded-xl bg-[#14532d] py-3 font-black italic text-white">I</button>
-       <button onClick={()=>size(2)} className="rounded-xl bg-[#14532d] py-3 font-black text-white">A+</button>
-       <button onClick={()=>size(-2)} className="rounded-xl bg-[#14532d] py-3 font-black text-white">A?</button>
-      </div>
-      <div className="mt-4 flex gap-2">{["#14532d","#15803d","#052e16","#ffffff","#b45309"].map(c=><button key={c} onClick={()=>sel.el.style.color=c} className="h-10 flex-1 rounded-xl ring-1 ring-slate-200" style={{background:c}}/>)}
-      </div>
-      <button onClick={()=>{sel.el.style.display="none";setSel(null)}} className="mt-5 w-full rounded-full border-2 border-red-200 px-5 py-3 font-black text-red-600">Delete Text</button>
-     </>}
-    </>}
-    <p className="mt-8 border-t pt-4 text-xs leading-relaxed text-slate-400">Phase 1 preview only. Save Draft / Publish to CMS is next batch, after click editing is confirmed working.</p>
+   <aside className="w-[340px] shrink-0 overflow-auto bg-white p-4 text-[#052e16]">
+    <h2 className="px-1 text-lg font-black">Click page OR edit input</h2>
+    <p className="px-1 pb-3 text-sm text-slate-500">Every input already contains current live/draft content. Orange outline = area you are editing.</p>
+    {FIELDS.map(([key,label,type])=>(
+     <div key={key} id={"field-"+key} onClick={()=>setActive(key)} className={"mb-3 rounded-2xl border-2 p-3 transition "+(active===key?"border-amber-500 bg-amber-50 shadow":"border-slate-100 bg-slate-50")}>
+      <label className="text-xs font-black tracking-widest text-[#15803d]">{label.toUpperCase()}{active===key?"  ? EDITING THIS AREA":""}</label>
+      {type==="image" ? <>
+       {home[key]&&<img src={home[key]} alt="" className="mt-2 h-32 w-full rounded-xl object-cover"/>}
+       <input value={home[key]||""} onChange={e=>sync(key,e.target.value)} placeholder="Image URL" className="mt-2 w-full rounded-xl border px-3 py-2 text-sm"/>
+       <label className="mt-2 block cursor-pointer rounded-full bg-[#15803d] px-4 py-2.5 text-center text-sm font-black text-white">Replace / Upload<input type="file" accept="image/*" className="hidden" onChange={e=>upload(key,e)}/></label>
+       <button onClick={()=>sync(key,"")} className="mt-2 w-full rounded-full border border-red-200 py-2 text-sm font-black text-red-600">Delete Image</button>
+      </> : type==="area" ?
+       <textarea value={home[key]||""} onChange={e=>sync(key,e.target.value)} rows={4} className="mt-2 w-full rounded-xl border px-3 py-2 font-bold"/>
+      : <input value={home[key]||""} onChange={e=>sync(key,e.target.value)} className="mt-2 w-full rounded-xl border px-3 py-2 font-bold"/>}
+     </div>))}
    </aside>
   </div>
  </main>
