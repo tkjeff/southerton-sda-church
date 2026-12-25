@@ -96,3 +96,12 @@ header small{color:var(--primary)!important}
 main h1:not(.text-white),main h2:not(.text-white),main h3:not(.text-white){color:var(--dark)!important}
 button,a[class*="rounded-full"]{border-radius:var(--btn-radius)!important}
 ::selection{background:var(--primary)!important;color:white}
+
+/* MASTER SHAPE TOKENS */
+:root{--card-radius:24px;--image-radius:28px;--input-radius:12px;--shadow:14px}
+[class~="rounded-3xl"]{border-radius:var(--card-radius)!important}
+[class~="rounded-2xl"]{border-radius:calc(var(--card-radius)*0.75)!important}
+[class~="rounded-xl"]{border-radius:var(--input-radius)!important}
+main img{border-radius:var(--image-radius)}
+main img.motion-img{border-radius:var(--image-radius)!important}
+main .bg-white{box-shadow:0 var(--shadow) calc(var(--shadow)*2.5) rgba(21,128,61,.16)!important}

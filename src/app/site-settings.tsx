@@ -21,4 +21,4 @@ export function DesignVars(){const s=useSettings();useEffect(()=>{const r=docume
 r.setProperty("--primary",s.primaryColor||"#15803d");r.setProperty("--dark",s.darkColor||"#052e16");
 r.setProperty("--accent",s.accentColor||"#22c55e");r.setProperty("--light",s.lightColor||"#f0fdf4");
 r.setProperty("--heading-font",s.headingFont||"Georgia");r.setProperty("--body-font",s.bodyFont||"Arial");
-r.setProperty("--btn-radius",(s.buttonRadius||999)+"px")},[s]);return null}
+r.setProperty("--btn-radius",(s.buttonRadius||999)+"px");r.setProperty("--card-radius",(s.cardRadius||24)+"px");r.setProperty("--image-radius",(s.imageRadius||28)+"px");r.setProperty("--input-radius",(s.inputRadius||12)+"px");r.setProperty("--shadow",(s.shadowStrength||14)+"px")},[s]);return null}
