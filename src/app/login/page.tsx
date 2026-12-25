@@ -1,5 +1,5 @@
-"use client";import {useState} from "react";
-export default function Login(){const [f,setF]=useState({name:"",email:"",password:""});const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
+"use client";import {useState,useEffect} from "react";
+export default function Login(){const [f,setF]=useState({name:"",email:"",password:""});const [cfg,setCfg]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCfg(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
 async function go(){if(mode==="register"&&!f.name.trim())return setM("Please enter your full name");if(!f.email.includes("@"))return setM("Please enter a valid email address");if(f.password.length<6)return setM("Password must be at least 6 characters");
 setBusy(true);setM("Please wait...");
 try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...f,action:mode})});
@@ -13,7 +13,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 <p className="font-extrabold tracking-[.3em] text-emerald-300">SOUTHERTON SDA CHURCH</p>
 <h1 className="mt-4 text-6xl font-normal leading-tight">Serve the Mission.<br/>Manage the Message.</h1>
 <p className="mt-5 max-w-xl text-xl leading-relaxed text-emerald-100">Update news, events, sermons, pictures and pages for Southerton SDA Church, preparing for OneVoice27.</p>
-<div className="mt-8 grid max-w-xl grid-cols-3 gap-4 text-center">{[["Southerton","Southerton Mission Territory"],["2","Conferences"],["2027","OneVoice27"]].map(s=><div key={s[1]} className="rounded-3xl bg-white/15 p-4 backdrop-blur"><b className="text-3xl">{s[0]}</b><p className="mt-1 text-sm font-bold text-emerald-100">{s[1]}</p></div>)}</div>
+<div className="mt-8 grid max-w-xl grid-cols-3 gap-4 text-center">{(cfg.loginStats?String(cfg.loginStats).split(String.fromCharCode(10)).map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["Southerton","Southerton Mission Territory"],["2","Conferences"],["2027","OneVoice27"]]).map((s:any)=><div key={s[1]} className="rounded-3xl bg-white/15 p-4 backdrop-blur"><b className="text-3xl">{s[0]}</b><p className="mt-1 text-sm font-bold text-emerald-100">{s[1]}</p></div>)}</div>
 </div></section>
 
 <section className="relative flex items-center justify-center overflow-hidden bg-[#f0fdf4] px-5 py-16">
