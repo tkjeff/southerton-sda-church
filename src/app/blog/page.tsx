@@ -1,3 +1,4 @@
+import {Txt} from "../cms-intro";
 import CmsItems from "../cms-items";
 const news:any[]=[
 ["Adventist Church in Zimbabwe Wins National Data Protection Award","Southerton News","15 December 2026 - Harare","/sermon-worship.jpg","The Seventh-day Adventist Church in Zimbabwe received a national award from POTRAZ for having the highest number of certified data protection officers and licences among religious organisations in the country, with 11 certified officers. Southerton is leading the church into responsible digital ministry."],
@@ -19,8 +20,8 @@ const news:any[]=[
 export default function News(){return <main className="relative text-[#064e2b]"><CmsItems kind="posts"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/sermon-congregation.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/onevoice27-zim.jpg" alt="Adventist news Zimbabwe" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/85 to-transparent"/>
-<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">Southerton NEWS</p>
-<h1 className="mt-5 max-w-3xl text-6xl font-normal leading-tight">God Is Moving in Zimbabwe and Beyond</h1>
+<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300"><Txt k="page_blog" f="kicker" d="Southerton NEWS"/></p>
+<h1 className="mt-5 max-w-3xl text-6xl font-normal leading-tight"><Txt k="page_blog" f="title" d="God Is Moving in Zimbabwe and Beyond"/></h1>
 <p className="mt-6 max-w-2xl text-xl leading-relaxed text-emerald-100">Stories of mission, youth, education, health, media and community service from Southerton, Zimbabwe and the world church.</p></div></section>
 
 <section className="mx-auto max-w-[1300px] px-6 py-20">

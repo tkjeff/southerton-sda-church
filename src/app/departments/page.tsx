@@ -1,3 +1,4 @@
+import {Txt} from "../cms-intro";
 import CmsItems from "../cms-items";
 const cats:any[]=[
 ["Nurture and Discipleship","Growing believers of every age into mature followers of Jesus.",[
@@ -24,8 +25,8 @@ const cats:any[]=[
 export default function Ministries(){return <main className="relative text-[#064e2b]"><CmsItems kind="ministries"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/choir.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
 <section className="relative overflow-hidden"><img src="/hero.jpg" alt="Church family serving together" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/95 via-[#064e2b]/85 to-transparent"/>
-<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300">MINISTRIES AND DEPARTMENTS</p>
-<h1 className="mt-5 max-w-3xl text-6xl font-normal leading-tight">Every Member Involved, Every Gift in Service</h1>
+<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-300"><Txt k="page_departments" f="kicker" d="MINISTRIES AND DEPARTMENTS"/></p>
+<h1 className="mt-5 max-w-3xl text-6xl font-normal leading-tight"><Txt k="page_departments" f="title" d="Every Member Involved, Every Gift in Service"/></h1>
 <p className="mt-6 max-w-2xl text-xl leading-relaxed text-emerald-100">Southerton ministries nurture believers, reach communities and support churches across Southerton community in Harare.</p></div></section>
 
 <section className="mx-auto max-w-4xl px-6 py-20 text-center"><h2 className="text-5xl font-normal">Ministry for Every Age and Calling</h2>

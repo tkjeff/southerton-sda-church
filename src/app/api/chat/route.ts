@@ -108,6 +108,7 @@ KB.push(...EXTRA);export async function POST(req:Request){const {message}=await 
 let botSettings:any={};try{await init();const rows:any=await sql()`SELECT value FROM content WHERE key='bot'`;botSettings=rows?.[0]?.value||{}}catch{}
 const low=(message||"").toLowerCase();
 try{const st:any=await sql()`SELECT value FROM content WHERE key='settings'`;const cfg=st?.[0]?.value||{};botSettings={...cfg,...botSettings};
+for(const c of (cfg.customSettings||[])){if(c.label&&c.value&&(low.includes(String(c.label).toLowerCase())||low.includes(String(c.key||"").toLowerCase())))return Response.json({reply:c.label+": "+c.value})}
 for(const line of String(cfg.botCustomQA||"").split("\n")){const i=line.indexOf("|");if(i>0&&low.includes(line.slice(0,i).trim().toLowerCase()))return Response.json({reply:line.slice(i+1).trim()})}}catch{}
 if(botSettings.customQuestion&&botSettings.customAnswer&&low.includes(String(botSettings.customQuestion).toLowerCase()))return Response.json({reply:botSettings.customAnswer});
 if(/service time|what time|when.*church|when.*sabbath/.test(low)&&botSettings.serviceTimes)return Response.json({reply:"Our service times: "+botSettings.serviceTimes+" Plan your visit: /visit"});

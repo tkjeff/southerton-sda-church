@@ -1,4 +1,5 @@
 "use client";
+import {Txt} from "../cms-intro";
 import CmsIntro from "../cms-intro";
 import { useState } from "react";
 export default function Page(){
@@ -9,7 +10,7 @@ const set=(k:string,v:any)=>setF({...f,[k]:v});
 const submit=async()=>{const r=await fetch("/api/prayer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)});
 const d=await r.json(); setMsg(r.ok?"Thank you. Your prayer request has been received. Our prayer team will pray with you.":d.error)};
 return(<main className="mx-auto max-w-7xl px-5 py-16"><p className="font-extrabold tracking-widest text-emerald-700">PRAYER REQUESTS</p>
-<h1 className="mt-4 text-5xl font-black sm:text-7xl">We will pray with you.</h1>
+<h1 className="mt-4 text-5xl font-black sm:text-7xl"><Txt k="page_prayer" f="title" d="We will pray with you."/></h1>
 <p className="mt-5 max-w-3xl text-xl text-slate-600">Private by default. Shared only if you tick permission.</p>
 <section className="glass mt-10 max-w-3xl rounded-3xl p-7 sm:p-9">
 <div className="grid gap-5 sm:grid-cols-2">
