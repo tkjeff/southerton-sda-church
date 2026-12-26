@@ -1,4 +1,4 @@
-"use client";
+"use client";import SaveFeedback from "./save-feedback";
 import {useEffect,useState} from "react";
 import Managers from "./managers";
 import MediaUpload from "./upload";
@@ -57,4 +57,4 @@ return <main className="min-h-screen bg-[#f0fdf4] text-slate-800 lg:flex">
 <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm"><h3 className="font-black text-[#14532d]">Version History</h3>{(d.revisions||[]).filter((r:any)=>r.key==="home").slice(0,5).map((r:any)=><p key={r.id} className="mt-2 flex justify-between gap-3 text-sm"><span>{new Date(r.created_at).toLocaleString()}</span><button onClick={()=>save({type:"rollback",key:"home",id:r.id},"Rolled back live homepage.")} className="font-black text-[#15803d]">Rollback</button></p>)||<p>No versions yet.</p>}</div></div></div>}
 
 {!["Overview","Preview Website","Homepage"].includes(tab)&&<Managers d={d} tab={tab} save={save}/>}
-</section></main>}
+</section><SaveFeedback/></main>}

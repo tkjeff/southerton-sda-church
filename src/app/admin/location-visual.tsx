@@ -146,9 +146,9 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
       setProp("offset",id,{x:Math.round(base.x+ev.clientX-sx),y:Math.round(base.y+ev.clientY-sy)});}};
     doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});});
   const bot=doc.querySelector('[data-loc="chatbot"] > div') as any;
-  if(bot&&!bot.dataset.botReady){bot.dataset.botReady="1";bot.style.cursor="grab";bot.style.touchAction="none";bot.style.outline="3px dashed #f59e0b";
+  if(bot&&!bot.dataset.botReady){bot.dataset.botReady="1";bot.style.cursor="not-allowed";bot.style.outline="3px solid #14532d";bot.title="Bot locked";
    bot.addEventListener("click",(e:any)=>{e.preventDefault();e.stopPropagation()},true);
-   bot.addEventListener("pointerdown",(e:any)=>{
+   bot.addEventListener("pointerdown-locked",(e:any)=>{
     e.preventDefault();e.stopPropagation();setSel("chatbot");
     const r=bot.getBoundingClientRect();const dx=e.clientX-r.left,dy=e.clientY-r.top;let moved=false;
     const mm=(ev:any)=>{moved=true;
@@ -170,7 +170,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
  const key=page+":"+sel;const hid=getVal("hidden",sel)==="yes";const isSmall=sel.includes("#");
  const selCls="rounded-lg border border-emerald-200 bg-white px-2 py-2 text-sm font-bold";
  return <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm">
-  <p className="font-bold text-slate-600">Master only. Desktop edits flow to mobile automatically. Mobile Preview edits affect mobile only, never desktop. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, it stays at new position. Shift+drop on brother card/link only if swapping order. Shift+drag green label only if reordering sections. <b>Big block:</b> cling green ? label. <b>Bot:</b> cling and drag anywhere. Edge of any box = minimise/resize, drag edge shrink or grow. Orange corner = shape. Save Draft, Publish Live.</p>
+  <p className="font-bold text-slate-600">Master only. Desktop edits flow to mobile automatically. Mobile Preview edits affect mobile only, never desktop. Real webpage. <b>Small block:</b> cling title, text, button, link, picture or card and drag it, it stays at new position. Shift+drop on brother card/link only if swapping order. Shift+drag green label only if reordering sections. <b>Big block:</b> cling green ? label. <b>Bot:</b> locked bottom-right. Edge of any box = minimise/resize, drag edge shrink or grow. Orange corner = shape. Save Draft, Publish Live.</p>
   <div className="mt-4 flex flex-wrap gap-2">{Object.keys(PAGES).map(k=>
    <button key={k} onClick={()=>{setPage(k);setSel("")}} className={"rounded-full px-4 py-2 font-black "+(page===k?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>{PAGES[k][0]}</button>)}
    <button onClick={()=>setDevice("desktop")} className={"rounded-full px-4 py-2 font-black "+(device==="desktop"?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>Desktop</button><button onClick={()=>setDevice("mobile")} className={"rounded-full px-4 py-2 font-black "+(device==="mobile"?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>Mobile Preview</button><button onClick={()=>setReload(reload+1)} className="rounded-full bg-slate-800 px-4 py-2 font-black text-white">Reload Preview</button></div>
