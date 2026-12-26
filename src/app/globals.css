@@ -105,3 +105,18 @@ button,a[class*="rounded-full"]{border-radius:var(--btn-radius)!important}
 main img{border-radius:var(--image-radius)}
 main img.motion-img{border-radius:var(--image-radius)!important}
 main .bg-white{box-shadow:0 var(--shadow) calc(var(--shadow)*2.5) rgba(21,128,61,.16)!important}
+
+/* glass-all-pages */
+body{background:linear-gradient(rgba(240,253,244,.88),rgba(240,253,244,.94)),url("/hero.jpg") center/cover fixed}
+main section{background-color:rgba(255,255,255,.32)!important;backdrop-filter:blur(6px)}
+main article,main form,main [class*="rounded-3xl"],main [class*="rounded-[28px]"],main [class*="rounded-2xl"]{
+ background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.34))!important;
+ backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+ border:1px solid rgba(255,255,255,.65)!important;
+ box-shadow:0 18px 45px rgba(5,46,22,.14),inset 0 1px 0 rgba(255,255,255,.8)!important}
+main article:has(.text-white),main form:has(.text-white),main [class*="rounded-3xl"]:has(.text-white),main [class*="rounded-[28px]"]:has(.text-white),main [class*="rounded-2xl"]:has(.text-white){
+ background:linear-gradient(135deg,rgba(5,46,22,.62),rgba(20,83,45,.42))!important;
+ border:1px solid rgba(255,255,255,.28)!important}
+footer [class*="rounded-3xl"],footer [class*="rounded-2xl"]{
+ background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;
+ backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22)!important}
