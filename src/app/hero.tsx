@@ -1,23 +1,42 @@
-"use client";import {useEffect,useState} from "react";
-const slides=[
-{img:"/hero1.jpg",tag:"PRAYER",line:"Holding hands in prayer, trusting God together."},
-{img:"/hero2.jpg",tag:"FAITH",line:"A house of prayer for all people."},
-{img:"/hero3.jpg",tag:"THE WORD",line:"Thy word is a lamp unto my feet."},
-{img:"/hero4.jpg",tag:"MASTER GUIDES",line:"Pathfinders and Master Guides, trained for service."}];
-export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);const bad=(v:any)=>!v||/zimbabwe east|zeuc|seventh-day adventist church/i.test(String(v));const safeTitle=bad(cms.heroTitle)?null:cms.heroTitle;const safeSub=bad(cms.heroSubtitle)?null:cms.heroSubtitle;const parsed=cms.heroSlides?String(cms.heroSlides).split("\n").map((l:string)=>{const a=l.split("|").map(x=>x.trim());return{tag:a[0],line:a[1],img:a[2]}}).filter((x:any)=>x.tag&&x.img):slides;const activeSlides=cms.heroImage?[{...parsed[0],img:cms.heroImage},...parsed.slice(1)]:parsed;
-useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%activeSlides.length),5200);return ()=>clearInterval(t)},[]);
-return <section className="relative overflow-hidden" style={{borderRadius:"0 0 56px 56px",margin:0}}>
-{cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img data-edit={k===0?"heroImage":undefined} key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
-<div className="absolute inset-0 bg-gradient-to-r from-[#052e16]/97 via-[#064e2b]/88 to-[#064e2b]/15"/>
-<div className="absolute inset-0 bg-gradient-to-t from-[#052e16]/85 via-transparent to-transparent"/>
-<div className="relative mx-auto max-w-[1500px] px-6 py-28 lg:py-36"><div className="max-w-3xl">
-<p className="font-extrabold tracking-[.35em] text-emerald-300">{cms.heroKicker||"WELCOME TO SOUTHERTON"}</p>
-<h1 data-edit="heroTitle" className="mt-4 text-6xl font-normal leading-[1.03] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Southerton<br/>SDA Church</>}</h1>
-<p data-edit="heroSubtitle" className="serif mt-6 text-3xl italic leading-snug text-emerald-100">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
-<p key={i} className="mt-6 inline-block rounded-full bg-white/15 px-5 py-2.5 font-extrabold text-white backdrop-blur">{activeSlides[i].tag} | {activeSlides[i].line}</p>
-<div className="mt-9 flex flex-wrap gap-4">
-<a href={cms.heroBtn1Link||"/churches"} className="rounded-full bg-white px-9 py-4 font-black text-[#14532d] shadow-xl hover:-translate-y-0.5">{cms.heroBtn1Label||"Join Us This Sabbath"}</a>
-<a href={cms.heroBtn2Link||"/resources"} className="rounded-full border-2 border-white bg-[#14532d] px-9 py-4 font-black text-white backdrop-blur hover:-translate-y-0.5">{cms.heroBtn2Label||"Watch Sermons"}</a>
-<a href={cms.heroBtn3Link||"/events"} className="rounded-full bg-emerald-600 px-9 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">{cms.heroBtn3Label||"OneVoice27"}</a></div>
-<div className="mt-12 flex gap-3">{activeSlides.map((s,k)=><button key={s.tag} aria-label={s.tag} onClick={()=>setI(k)} className="h-2 cursor-pointer rounded-full transition-all duration-500" style={{width:k===i?52:22,background:k===i?"#22c55e":"rgba(255,255,255,.45)"}}/>)}</div>
-</div></div></section>}
+"use client";
+import {useEffect,useState} from "react";
+export default function Hero(){
+ const [cms,setCms]=useState<any>({});
+ useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);
+ const img=cms.heroImage||"/hero.jpg";
+ const cards=[
+  [cms.heroCard1Kicker||"Sabbath School",cms.heroCard1Time||"9:00",cms.heroCard1Text||"Saturdays\nStudy - Fellowship - Community","/visit"],
+  [cms.heroCard2Kicker||"Divine Worship",cms.heroCard2Time||"11:00",cms.heroCard2Text||"Saturdays\nWorship - Word - Prayer","/visit"],
+  [cms.heroCard3Kicker||"THIS SABBATH",cms.heroCard3Quote||"Come to me, all who are weary, and I will give you rest.",cms.heroCard3Text||"Matthew 11:28\nAll are welcome here.","/prayer"]];
+ return <section className="relative overflow-hidden bg-[#f4fbf2]">
+  {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:
+  <img data-edit="heroImage" src={img} alt="" className="absolute inset-0 h-full w-full object-cover object-[72%_center]"/>}
+  <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-white/0"/>
+  <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/80 to-transparent"/>
+  <div className="relative mx-auto max-w-[1500px] px-6 pb-10 pt-16 sm:pt-24">
+   <p className="flex items-center gap-4 font-extrabold tracking-[.45em] text-[#15803d]">{cms.heroKicker||"WELCOME TO"}<span className="h-px w-24 bg-[#15803d]/50"/></p>
+   <h1 data-edit="heroTitle" className="mt-5 font-serif text-6xl leading-[.95] text-[#14532d] sm:text-7xl lg:text-8xl">
+    <span className="italic">{cms.heroTitleA||"Southerton"}</span><br/>{cms.heroTitleB||"SDA Church"}</h1>
+   <p data-edit="heroSubtitle" className="mt-7 max-w-md text-lg leading-relaxed text-slate-700">{cms.heroSubtitle||"A place of grace, faith, and community - where we worship together, grow in His Word, and share His love with the world."}</p>
+   <div className="mt-8 flex flex-wrap gap-4">
+    <a href={cms.heroBtn1Link||"/visit"} className="rounded-full bg-[#14532d] px-8 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">{cms.heroBtn1Label||"Plan Your Visit"} ?</a>
+    <a href={cms.heroBtn2Link||"/resources"} className="rounded-full border border-[#15803d]/50 bg-white/70 px-8 py-4 font-black text-[#14532d] backdrop-blur hover:-translate-y-0.5">{cms.heroBtn2Label||"Watch Sermons"}</a>
+    <a href={cms.heroBtn3Link||"/events"} className="rounded-full border border-[#15803d]/30 bg-white/50 px-8 py-4 font-black text-[#14532d] backdrop-blur hover:-translate-y-0.5">{cms.heroBtn3Label||"OneVoice27"}</a></div>
+   <div className="mt-8 border-l-2 border-[#15803d] pl-4 text-slate-700">
+    <p className="italic">"{cms.heroVerse||"I will refresh the weary and satisfy the faint."}"</p>
+    <p className="mt-1 text-sm font-bold">- {cms.heroVerseRef||"Jeremiah 31:25"}</p></div>
+   <div className="mt-12 grid gap-5 md:grid-cols-3">
+    {cards.map((c:any,i:number)=><a key={i} href={c[3]} className="rounded-[28px] border border-white/70 bg-white/55 p-7 shadow-xl backdrop-blur-md transition hover:-translate-y-1">
+     <p className="font-extrabold tracking-[.25em] text-[#15803d]">{i===2?c[0]:""}</p>
+     <h3 className="font-serif text-3xl text-[#14532d]">{i===2?"":c[0]}</h3>
+     <p className={i===2?"mt-2 font-serif text-2xl italic leading-snug text-[#14532d]":"mt-1 font-serif text-6xl text-[#14532d]"}>{i===2?'"'+c[1]+'"':c[1]}</p>
+     <p className="mt-4 whitespace-pre-line border-t border-[#15803d]/20 pt-4 leading-relaxed text-slate-700">{c[2]}</p>
+     <span className="mt-3 block text-right font-black text-[#15803d]">?</span></a>)}
+   </div>
+   <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-[#14532d]">
+    <span>?? {cms.heroAddress||"Southerton, Harare, Zimbabwe"}</span>
+    <span>?? {cms.heroServices||"Sabbath Services Every Saturday"}</span>
+    <span className="hidden sm:inline">? SCROLL</span>
+    <span>{cms.heroChurchLine||"?entity-Seventh-day Adventist Church?canonical_name=Seventh-day Adventist Church?"} ?</span></div>
+  </div></section>;
+}
