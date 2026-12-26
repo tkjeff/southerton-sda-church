@@ -25,7 +25,7 @@ export default function SmallBlocks(){
    const apply=()=>{
     const isMob=window.innerWidth<=768;const mob=isMob?(loc.mobile||{}):{};
     const eff:any={...loc,offset:{...(loc.offset||{}),...(mob.offset||{})},size:{...(loc.size||{}),...(mob.size||{})},hidden:{...(loc.hidden||{}),...(mob.hidden||{})},radius:{...(loc.radius||{}),...(mob.radius||{})},smallOrder:{...(loc.smallOrder||{}),...(mob.smallOrder||{})},botPos:mob.botPos||loc.botPos,stickyBottom:mob.stickyBottom??loc.stickyBottom};
-    discoverSmalls(document).forEach(({el,id}:any)=>{
+    discoverSmalls(document).forEach(({el,id}:any)=>{if(id.startsWith("chatbot#")){el.style.transform="";return;}
      const k=page+":"+id;
      if(eff.hidden?.[k]==="yes")el.style.display="none";
      const off=eff.offset?.[k];
