@@ -10,8 +10,8 @@ export default function Hero(){
   [cms.heroCard3Kicker||"THIS SABBATH",cms.heroCard3Quote||"Come to me, all who are weary, and I will give you rest.",cms.heroCard3Text||"Matthew 11:28\nAll are welcome here.","/prayer"]];
  return <section className="relative min-h-screen overflow-hidden bg-[#f4fbf2]">
   <style>{`/* hero-full-bg */ header{position:fixed!important;top:0;left:0;right:0;background:linear-gradient(to bottom,rgba(255,255,255,.75),rgba(255,255,255,.25),transparent)!important;box-shadow:none!important;backdrop-filter:blur(2px)}`}</style>
-  {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:
-  <img data-edit="heroImage" src={img} alt="" className="absolute inset-0 h-full w-full object-cover object-[72%_center]"/>}
+  {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="hero-bg-motion absolute inset-0 h-full w-full object-cover"/>:
+  <img data-edit="heroImage" src={img} alt="" className="hero-bg-motion absolute inset-0 h-full w-full object-cover object-[72%_center]"/>}
   <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-white/0"/>
   <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/80 to-transparent"/>
   <div className="relative mx-auto max-w-[1500px] px-6 pb-10 pt-32 sm:pt-36">
