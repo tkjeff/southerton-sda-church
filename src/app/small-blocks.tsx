@@ -23,6 +23,14 @@ export default function SmallBlocks(){
    if(stop)return;
    const loc=j.content?.find((x:any)=>x.key==="location")?.value||{};
    const apply=()=>{
+    if(!window.location.pathname.startsWith("/admin")){
+     const st=j.content?.find((x:any)=>x.key==="settings")?.value||{};
+     const to=st.textOverrides||{};const io=st.imageOverrides||{};
+     if(Object.keys(to).length){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n:any;
+      while(n=w.nextNode()){const t=n.nodeValue.trim();if(to[t]&&to[t]!==t)n.nodeValue=n.nodeValue.replace(t,to[t]);}}
+     if(Object.keys(io).length)document.querySelectorAll("img").forEach((im:any)=>{
+      const src=im.getAttribute("src")||"";const path=src.startsWith("http")?new URL(src).pathname:src;
+      if(io[path]&&io[path]!==path)im.src=io[path];});}
     const isMob=window.innerWidth<=768;const mob=isMob?(loc.mobile||{}):{};
     const eff:any={...loc,offset:{...(loc.offset||{}),...(mob.offset||{})},size:{...(loc.size||{}),...(mob.size||{})},hidden:{...(loc.hidden||{}),...(mob.hidden||{})},radius:{...(loc.radius||{}),...(mob.radius||{})},smallOrder:{...(loc.smallOrder||{}),...(mob.smallOrder||{})},botPos:mob.botPos||loc.botPos,stickyBottom:mob.stickyBottom??loc.stickyBottom};
     discoverSmalls(document).forEach(({el,id}:any)=>{if(id.startsWith("chatbot#")){el.style.transform="";return;}

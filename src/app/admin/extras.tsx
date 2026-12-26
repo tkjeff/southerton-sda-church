@@ -1,4 +1,4 @@
-"use client";
+"use client";import AllBlocks from "./all-blocks";
 import {useState} from "react";
 import MediaUpload from "./upload";import LocationVisual from "./location-visual";
 export default function Extras({d,tab,save}:any){
@@ -40,7 +40,8 @@ if(tab==="Location Setting"){return <LocationVisual loc={loc} setLoc={setLoc} dr
  <div>{draftButtons("location",loc)}</div>
  </div></div></div>;
 }
-if(tab==="Prayer Inbox"){const list=(d.prayers||[]).filter((x:any)=>(filter==="all"||(x.status||"new")===filter)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
+if(tab==="All Page Blocks")return <AllBlocks/>;
+ if(tab==="Prayer Inbox"){const list=(d.prayers||[]).filter((x:any)=>(filter==="all"||(x.status||"new")===filter)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
 <div className="flex flex-wrap gap-2"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search name, phone, request..." className="min-w-64 flex-1 rounded-xl border border-emerald-200 p-3"/>
 {["all","new","prayed","contacted"].map(s=><button key={s} onClick={()=>setFilter(s)} className={"rounded-full px-4 py-2 font-black capitalize "+(filter===s?"bg-[#15803d] text-white":"bg-emerald-50 text-[#14532d]")}>{s}</button>)}</div>
