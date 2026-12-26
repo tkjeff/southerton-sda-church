@@ -24,9 +24,9 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
    const sx=e.clientX;const startR=Number(getVal("radius",id)??24);
    const mm=(ev:any)=>{const r=Math.max(0,Math.min(160,startR+ev.clientX-sx));
     el.style.borderRadius=r+"px";el.style.overflow="hidden";el.dataset.r=String(Math.round(r));};
-   const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+   const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
     if(el.dataset.r)setProp("radius",id,Number(el.dataset.r));};
-   doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);});
+   doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});
   el.appendChild(h);};
 
  const edgeOf=(el:any,e:any)=>{const r=el.getBoundingClientRect();const m=6;
@@ -55,13 +55,13 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
     w=Math.max(30,w);h=Math.max(20,h);
     el.style.width=w+"px";el.style.maxWidth="none";el.style.height=h+"px";
     el.dataset.w=String(Math.round(w));el.dataset.h=String(Math.round(h));};
-   const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+   const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
     if(el.dataset.w)setProp("size",id,{w:Number(el.dataset.w),h:Number(el.dataset.h)});};
-   doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);},true);};
+   doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);},true);};
  const setup=()=>{
   const doc=frame.current?.contentDocument;if(!doc)return;edgeResize(doc);
   if(!doc.getElementById("loc-touch")){const st=doc.createElement("style");st.id="loc-touch";
-   st.textContent="[data-small],[data-loc] [data-handle]{touch-action:none}";doc.head.appendChild(st);}
+   st.textContent="[data-small],[data-small] *,[data-handle],[data-loc=chatbot] *,[data-loc=sticky] *{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}img{-webkit-user-drag:none}";doc.head.appendChild(st);}
   const bigs=([...doc.querySelectorAll("[data-loc]")] as any[]).filter((el:any)=>!["chatbot","sticky"].includes(el.getAttribute("data-loc")));
   bigs.forEach((el:any)=>{
    const id=el.getAttribute("data-loc");
@@ -82,9 +82,9 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
       .find(({r}:any)=>r.height>10&&ev.clientY>=r.top&&ev.clientY<=r.bottom);
      if(under){target=under.x.getAttribute("data-loc");after=ev.clientY>(under.r.top+under.r.height/2);
       line.style.display="block";line.style.top=(after?under.r.bottom-3:under.r.top-3)+"px";}};
-    const mu=(ev:any)=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+    const mu=(ev:any)=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
      line.remove();el.style.opacity="";if(ev.shiftKey&&target)reorderBig(id,target,after);else if(!ev.shiftKey)setProp("offset",id,{x:Math.round(baseOff.x+ev.clientX-startX),y:Math.round(baseOff.y+ev.clientY-startY)});};
-    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);});
+    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});
    el.appendChild(tag);});
   const applyDraft=()=>{
    const mob=device==="mobile"?(loc.mobile||{}):{};
@@ -105,6 +105,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
    const st2=doc.querySelector('[data-loc="sticky"] > nav') as any;
    if(st2&&eff.stickyBottom!=null)st2.style.bottom=eff.stickyBottom+"px";};
   applyDraft();setTimeout(applyDraft,700);
+  doc.querySelectorAll("img").forEach((im:any)=>{im.draggable=false;im.style.touchAction="none";});
   const smalls=discoverSmalls(doc);
   smalls.forEach(({el,id}:any)=>{
    if(el.dataset.smallReady)return;el.dataset.smallReady="1";
@@ -128,7 +129,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
       .find(({r}:any)=>ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)?.s||null;
      siblings.forEach((s:any)=>s.el.style.outline=s===sibTarget?"4px solid #22c55e":"");};
     const mu=(ev:any)=>{
-     doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+     doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
      siblings.forEach((s:any)=>s.el.style.outline="");
      if(!moved)return;
      const par=el.parentElement;const disp=par?getComputedStyle(par).display:"";
@@ -143,7 +144,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
        return device==="mobile"?{...p,mobile:{...b,smallOrder:so,offset:off}}:{...p,smallOrder:so,offset:off};});
      }else{
       setProp("offset",id,{x:Math.round(base.x+ev.clientX-sx),y:Math.round(base.y+ev.clientY-sy)});}};
-    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);});});
+    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});});
   const bot=doc.querySelector('[data-loc="chatbot"] > div') as any;
   if(bot&&!bot.dataset.botReady){bot.dataset.botReady="1";bot.style.cursor="grab";bot.style.touchAction="none";bot.style.outline="3px dashed #f59e0b";
    bot.addEventListener("click",(e:any)=>{e.preventDefault();e.stopPropagation()},true);
@@ -152,19 +153,19 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
     const r=bot.getBoundingClientRect();const dx=e.clientX-r.left,dy=e.clientY-r.top;let moved=false;
     const mm=(ev:any)=>{moved=true;
      bot.style.left=(ev.clientX-dx)+"px";bot.style.top=(ev.clientY-dy)+"px";bot.style.right="auto";bot.style.bottom="auto";};
-    const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+    const mu=()=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
      if(moved){const rr=bot.getBoundingClientRect();
       setLoc((p:any)=>device==="mobile"?{...p,mobile:{...(p.mobile||{}),botPos:{left:Math.round(rr.left/doc.documentElement.clientWidth*1000)/10,top:Math.round(rr.top/doc.documentElement.clientHeight*1000)/10}}}:{...p,botPos:{left:Math.round(rr.left/doc.documentElement.clientWidth*1000)/10,top:Math.round(rr.top/doc.documentElement.clientHeight*1000)/10}});}};
-    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);});}
+    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});}
   const sticky=doc.querySelector('[data-loc="sticky"] > nav') as any;
   if(sticky&&!sticky.dataset.stickyReady){sticky.dataset.stickyReady="1";sticky.style.outline="3px dashed #f59e0b";
    sticky.addEventListener("pointerdown",(e:any)=>{
     if(e.target!==sticky)return;
     e.preventDefault();setSel("sticky");const sy=e.clientY;const base=Number((device==="mobile"?(loc.mobile?.stickyBottom??loc.stickyBottom):loc.stickyBottom)??12);
     const mm=(ev:any)=>{sticky.style.bottom=Math.max(0,base+sy-ev.clientY)+"px";};
-    const mu=(ev:any)=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);
+    const mu=(ev:any)=>{doc.removeEventListener("pointermove",mm);doc.removeEventListener("pointerup",mu);doc.removeEventListener("pointercancel",mu);
      setLoc((p:any)=>device==="mobile"?{...p,mobile:{...(p.mobile||{}),stickyBottom:Math.max(0,Math.round(base+sy-ev.clientY))}}:{...p,stickyBottom:Math.max(0,Math.round(base+sy-ev.clientY))});};
-    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);});}
+    doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});}
  };
  const key=page+":"+sel;const hid=getVal("hidden",sel)==="yes";const isSmall=sel.includes("#");
  const selCls="rounded-lg border border-emerald-200 bg-white px-2 py-2 text-sm font-bold";
