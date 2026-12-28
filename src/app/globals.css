@@ -138,3 +138,17 @@ footer [class*="rounded-3xl"],footer [class*="rounded-2xl"]{
 .hero-bg-motion{animation:heroDrift 18s ease-in-out infinite alternate;will-change:transform}
 @keyframes heroDrift{from{transform:scale(1.05) translateX(1.8%)}to{transform:scale(1.17) translateX(-2.6%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg-motion{animation:none}}
+
+/* ===== SOUTHERTON LIVING GLASS ===== */
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:-4%;z-index:-2;background:url("/hero.jpg") center/cover no-repeat;animation:southertonDrift 18s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,46,22,.42),rgba(5,46,22,.18) 40%,rgba(5,46,22,.55));pointer-events:none}
+@keyframes southertonDrift{from{transform:scale(1.05) translate(-1%,0)}to{transform:scale(1.16) translate(1.5%,-1.5%)}}
+main{background:transparent!important}
+header{background:rgba(5,46,22,.72)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(216,180,90,.5)}
+header a,header b{color:#ffffff!important}header small{color:#e3c37a!important}
+main .bg-white,main .bg-white\/92,main .bg-white\/88,main .bg-white\/95,main .bg-white\/84{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 55px rgba(0,0,0,.30)}
+main section{background-color:transparent}
+footer{background:rgba(5,46,22,.80)!important;backdrop-filter:blur(16px)}
+.admin-shell{background:rgba(255,255,255,.94)!important;border-radius:24px}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
