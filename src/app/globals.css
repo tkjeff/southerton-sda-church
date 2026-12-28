@@ -162,3 +162,7 @@ main,main p,main li,main span,main h1,main h2,main h3,main b{color:#ffffff!impor
 main input,main textarea,main select{color:#052e16!important;text-shadow:none!important}
 .admin-shell{background:#ffffff!important}
 .admin-shell p,.admin-shell li,.admin-shell span,.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell b{color:#052e16!important;text-shadow:none!important}
+
+/* ===== SOUTHERTON NO WASH ===== */
+main section{background-color:transparent!important;backdrop-filter:none!important}
+body{background:transparent!important}
