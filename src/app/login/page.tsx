@@ -9,7 +9,7 @@ const inp="w-full rounded-2xl border-2 border-emerald-100 bg-[#f0fdf4] p-4 text-
 return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols-2">
 <section className="relative hidden overflow-hidden lg:block"><img src="/onevoice27-zim.jpg" alt="Southerton mission" className="absolute inset-0 h-full w-full object-cover motion-img"/>
 <div className="absolute inset-0 bg-gradient-to-t from-[#052e16]/95 via-[#064e2b]/55 to-transparent"/>
-<div className="relative flex h-full flex-col justify-end p-12 text-white"><img src={cfg.logo||"/logo.webp"} alt="Southerton logo" className="mb-6 w-24 rounded-full bg-white p-2"/>
+<div className="relative flex h-full flex-col justify-end p-12 text-white"><img src={cfg.logo||"/logo.png"} alt="Southerton logo" className="mb-6 w-24 rounded-full bg-white p-2"/>
 <p className="font-extrabold tracking-[.3em] text-emerald-300">{cfg.loginKicker||"SOUTHERTON SDA CHURCH"}</p>
 <h1 className="mt-4 text-6xl font-normal leading-tight">{cfg.loginHeading1||"Serve the Mission."}<br/>{cfg.loginHeading2||"Manage the Message."}</h1>
 <p className="mt-5 max-w-xl text-xl leading-relaxed text-emerald-100">{cfg.loginIntro||"Update news, events, sermons, pictures and pages for Southerton SDA Church, preparing for OneVoice27."}</p>
@@ -19,7 +19,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 <section className="relative flex items-center justify-center overflow-hidden bg-[#f0fdf4] px-5 py-16">
 <img src="/sermon-congregation.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-15 motion-img"/>
 <div className="relative w-full max-w-lg rounded-[2.5rem] bg-white p-8 shadow-2xl sm:p-11">
-<div className="text-center"><img src={cfg.logo||"/logo.webp"} alt="Southerton logo" className="mx-auto w-20 rounded-full bg-[#f0fdf4] p-2"/>
+<div className="text-center"><img src={cfg.logo||"/logo.png"} alt="Southerton logo" className="mx-auto w-20 rounded-full bg-[#f0fdf4] p-2"/>
 <p className="mt-4 font-extrabold tracking-[.25em] text-[#16a34a]">{cfg.loginPortalKicker||"ADMIN PORTAL"}</p>
 <h2 className="mt-2 text-4xl font-normal text-[#064e2b]">{cfg.loginWelcome||"Welcome Back"}</h2>
 <p className="mt-3 leading-relaxed text-[#14532d]">{cfg.loginNote||"Login only for users created by church Admin. No public registration."}</p></div>
