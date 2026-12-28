@@ -6,7 +6,7 @@ const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
 <img src={s.logo||"/logo.png"} alt="Church logo" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="rounded-full bg-white/95 object-contain ring-2 ring-[#d8b45a]"/>
 <span className="leading-tight"><b style={{color:s.primaryColor||"#15803d"}} className="block text-lg">{cleanName(s.churchName)}</b>
-<small className="font-bold text-slate-500">{s.tagline||"GROWING IN FAITH"}</small></span></a>}
+<small className="font-bold text-slate-500">{(s.tagline&&s.tagline.trim().toLowerCase()!==String(s.churchName||"Southerton SDA Church").trim().toLowerCase()&&s.tagline.trim().toLowerCase()!=="southerton sda church")?s.tagline:"GROWING IN FAITH"}</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={s.logo||"/logo.png"} alt="" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
