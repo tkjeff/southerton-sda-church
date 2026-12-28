@@ -171,7 +171,7 @@ body{background:transparent!important}
 main h1,main h1 span,main h1 b{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 header a,header button,header span,header b{color:#ffffff!important;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 header small{color:#e3c37a!important}
-header a[href="/login"]{background:#15803d!important;color:#ffffff!important;border-color:#15803d!important}
+header a[href="/login"]{color:#ffffff!important}
 main [class*="text-emerald"],main [class*="text-green"],header [class*="text-emerald"],header [class*="text-green"]{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important}
 main [class*="text-[#0"],main [class*="text-[#1"]{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 
