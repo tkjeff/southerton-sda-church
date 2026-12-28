@@ -193,3 +193,9 @@ header b,header strong{color:#ffffff!important;-webkit-text-fill-color:#ffffff!i
 header::after{content:"SABBATH SCHOOL 9:00  |  DIVINE WORSHIP 11:00";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#e3c37a;font-size:11px;font-weight:900;letter-spacing:.32em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85);pointer-events:none}
 @media(max-width:1180px){header::after{display:none}}
 main h1{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+
+/* ===== SOUTHERTON ANNOUNCEMENT PREMIUM ===== */
+.announcement-section{border-top:1px solid rgba(216,180,90,.55);border-bottom:1px solid rgba(216,180,90,.55);background:rgba(5,46,22,.28)!important}
+.announcement-section p:first-child{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important;font-size:11px;letter-spacing:.42em!important}
+.announcement-section h2{font-family:Georgia,serif!important;font-size:clamp(2rem,4vw,3.4rem)!important;font-weight:600!important;line-height:1.1!important;margin-top:14px!important}
+.announcement-section p:last-child{color:rgba(255,255,255,.92)!important;-webkit-text-fill-color:rgba(255,255,255,.92)!important;font-size:1.125rem!important;line-height:1.8!important;margin-top:16px!important}
