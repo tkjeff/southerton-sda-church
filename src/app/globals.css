@@ -174,3 +174,14 @@ header small{color:#e3c37a!important}
 header a[href="/login"]{background:#15803d!important;color:#ffffff!important;border-color:#15803d!important}
 main [class*="text-emerald"],main [class*="text-green"],header [class*="text-emerald"],header [class*="text-green"]{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important}
 main [class*="text-[#0"],main [class*="text-[#1"]{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+
+/* ===== SOUTHERTON KILL ALL GREEN TEXT ===== */
+main h1,main h2,main h3,main h4,main p,main li,main span,main b,main small,main label,main td,main th{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+main [class*="text-emerald"],main [class*="text-green"],main [class*="text-lime"],main [class*="text-teal"]{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important}
+main a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+main a.bg-white,main button.bg-white,main a[class*="bg-[#ffffff]"]{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
+main input,main textarea,main select{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
+footer h1,footer h2,footer h3,footer p,footer li,footer span,footer b,footer small,footer a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+header nav>div a{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
+header nav>div>div:first-child b,header nav>div>div:first-child p{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell p,.admin-shell li,.admin-shell span,.admin-shell b,.admin-shell small,.admin-shell label,.admin-shell a{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
