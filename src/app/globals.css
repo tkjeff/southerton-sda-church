@@ -185,3 +185,11 @@ footer h1,footer h2,footer h3,footer p,footer li,footer span,footer b,footer sma
 header nav>div a{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
 header nav>div>div:first-child b,header nav>div>div:first-child p{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 .admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell p,.admin-shell li,.admin-shell span,.admin-shell b,.admin-shell small,.admin-shell label,.admin-shell a{color:#052e16!important;-webkit-text-fill-color:#052e16!important;text-shadow:none!important}
+
+/* ===== SOUTHERTON HEADER FILL ===== */
+header{position:relative!important}
+header small{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important;opacity:1!important;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.85)!important}
+header b,header strong{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 2px 14px rgba(0,0,0,.8)!important}
+header::after{content:"SABBATH SCHOOL 9:00  |  DIVINE WORSHIP 11:00";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#e3c37a;font-size:11px;font-weight:900;letter-spacing:.32em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85);pointer-events:none}
+@media(max-width:1180px){header::after{display:none}}
+main h1{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
