@@ -199,3 +199,10 @@ main h1{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 .announcement-section p:first-child{color:#e3c37a!important;-webkit-text-fill-color:#e3c37a!important;font-size:11px;letter-spacing:.42em!important}
 .announcement-section h2{font-family:Georgia,serif!important;font-size:clamp(2rem,4vw,3.4rem)!important;font-weight:600!important;line-height:1.1!important;margin-top:14px!important}
 .announcement-section p:last-child{color:rgba(255,255,255,.92)!important;-webkit-text-fill-color:rgba(255,255,255,.92)!important;font-size:1.125rem!important;line-height:1.8!important;margin-top:16px!important}
+
+/* ===== SOUTHERTON FORM VISIBLE ===== */
+.southerton-form{background:rgba(5,46,22,.72)!important;border:1px solid rgba(216,180,90,.65);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.southerton-form h2{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-family:Georgia,serif;font-weight:600!important}
+.southerton-form p{color:rgba(255,255,255,.9)!important;-webkit-text-fill-color:rgba(255,255,255,.9)!important}
+.southerton-input{background:#ffffff!important;color:#052e16!important;-webkit-text-fill-color:#052e16!important;border:2px solid rgba(216,180,90,.8)!important;text-shadow:none!important;opacity:1!important}
+.southerton-input::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important}
