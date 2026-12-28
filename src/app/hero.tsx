@@ -20,14 +20,14 @@ export default function Hero(){
     <span className="italic">{cms.heroTitleA||"Southerton"}</span><br/>{cms.heroTitleB||"SDA Church"}</h1>
    <p data-edit="heroSubtitle" className="mt-7 max-w-md text-lg leading-relaxed text-slate-700">{cms.heroSubtitle||"A place of grace, faith, and community - where we worship together, grow in His Word, and share His love with the world."}</p>
    <div className="mt-8 flex flex-wrap gap-4">
-    <a href={cms.heroBtn1Link||"/visit"} className="rounded-full bg-[#14532d] px-8 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">{cms.heroBtn1Label||"Plan Your Visit"} ?</a>
-    <a href={cms.heroBtn2Link||"/resources"} className="rounded-full border border-[#15803d]/50 bg-transparent px-8 py-4 font-black text-white hover:-translate-y-0.5">{cms.heroBtn2Label||"Watch Sermons"}</a>
-    <a href={cms.heroBtn3Link||"/events"} className="rounded-full border border-[#15803d]/30 bg-transparent px-8 py-4 font-black text-white hover:-translate-y-0.5">{cms.heroBtn3Label||"OneVoice27"}</a></div>
-   <div className="mt-8 border-l-2 border-[#15803d] pl-4 text-slate-700">
+    <a href={cms.heroBtn1Link||"/visit"} className="rounded-full bg-[#14532d] px-8 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">{cms.heroBtn1Label||"Plan Your Visit"} -&gt;</a>
+    <a href={cms.heroBtn2Link||"/resources"} className="rounded-full border border-[#d8b45a]/80 bg-[#052e16]/45 px-8 py-4 font-black text-white hover:-translate-y-0.5">{cms.heroBtn2Label||"Watch Sermons"}</a>
+    <a href={cms.heroBtn3Link||"/events"} className="rounded-full border border-[#d8b45a]/60 bg-[#052e16]/45 px-8 py-4 font-black text-white hover:-translate-y-0.5">{cms.heroBtn3Label||"OneVoice27"}</a></div>
+   <p className="mt-6 text-xs font-black tracking-[.25em] text-[#e3c37a]">SABBATH SCHOOL 9:00 AM &nbsp;|&nbsp; DIVINE WORSHIP 11:00 AM</p><div className="mt-6 border-l-2 border-[#d8b45a] pl-4 text-white">
     <p className="italic">"{cms.heroVerse||"I will refresh the weary and satisfy the faint."}"</p>
-    <p className="mt-1 text-sm font-bold">- {cms.heroVerseRef||"Jeremiah 31:25"}</p></div>
+    <p className="mt-1 text-xs font-black tracking-[.3em] text-[#e3c37a]">- {cms.heroVerseRef||"Jeremiah 31:25"}</p></div>
    <div className="mt-12 grid gap-5 md:grid-cols-3">
-    {cards.map((c:any,i:number)=><a key={i} href={c[3]} className="rounded-[28px] border border-white/70 bg-transparent p-7 shadow-xl  transition hover:-translate-y-1">
+    {cards.map((c:any,i:number)=><a key={i} href={c[3]} className="rounded-[28px] border-t-2 border-[#d8b45a] bg-[#052e16]/35 p-7  transition hover:-translate-y-1">
      <p className="font-extrabold tracking-[.25em] text-[#15803d]">{i===2?c[0]:""}</p>
      <h3 className="font-serif text-3xl text-[#14532d]">{i===2?"":c[0]}</h3>
      <p className={i===2?"mt-2 font-serif text-2xl italic leading-snug text-[#14532d]":"mt-1 font-serif text-6xl text-[#14532d]"}>{i===2?'"'+c[1]+'"':c[1]}</p>
